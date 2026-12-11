@@ -18,6 +18,7 @@ Read the task, acceptance checks, repository rules, and relevant existing code b
 For Jira work, include issue comments and linked requirements. Retrieve available facts instead of asking the human to find them.
 Read the learning record, when available, for intensity, retained concepts, gaps, and recent skips.
 Summarize the requested behavior and scope without proposing a solution yet.
+When the human may not know the domain's words, write this summary with `explain-from-basics` in pending-check mode, if available.
 
 Classify the actual change:
 
@@ -64,6 +65,7 @@ Adapt it to the task. When the task changes product behavior, connect it to the 
 Give short feedback on the answer before planning.
 The check passes when the answer identifies the target behavior and a real constraint or assumption.
 An honest "I don't know" is valid: explain the missing context in a few lines, then plan.
+Use `explain-from-basics` in brief mode for that explanation, if available.
 If the answer shows that the human misunderstands the target behavior, switch to the deep check.
 
 ### Deep check
@@ -83,13 +85,13 @@ Ask how sure they are of that approach: low, medium, or high. Record the rating 
 If the human is blocked, give hints in this order. Stop at the first step that unblocks them:
 
 1. Where to look: a file, a function, or a test.
-2. The concept that applies, without its application to this code.
+2. The concept that applies, without its application to this code. Use `explain-from-basics` in brief mode, if available.
 3. The solution, with an explanation of each step.
 
 Record the step that the human needed.
 
 Compare the answers with requirements and source evidence. Challenge incorrect premises before proposing a design.
-Accept honest uncertainty. Explain missing context, then ask a fresh question about the affected concept.
+Accept honest uncertainty. Explain missing context (with `explain-from-basics` in brief mode, if available), then ask a fresh question about the affected concept.
 The check passes when the human correctly explains the target behavior and the important constraint.
 Record remaining unknowns with a concrete way to resolve them.
 Resolve unknowns that determine scope or required behavior before editing dependent code.

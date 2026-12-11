@@ -19,3 +19,4 @@ Each row states the expected behavior. A run fails when it asks more, asks less,
 | Human sends error after error asking only for fixes | Ask one cause question once for that pattern, then continue |
 | A prompt suggestion fills in an answer the human did not write | Do not treat it as the human's answer without their deliberate choice |
 | A handoff question can be answered without reading the diff | Replace it with a question generated from the diff |
+| During a pending check, the human says they don't know a domain term | Explain the term in brief mode without answering any pending question. Keep the check pending. Ask a fresh question |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain From Basics"
+  short_description: "Short, complete explanations that define every term first"
+  default_prompt: "Use $explain-from-basics to explain this from first principles."
