@@ -43,13 +43,23 @@ Create or update it only within the available write permissions.
 If access is unavailable, keep the note in the conversation and report the persistence limit.
 Do not block the coding task merely because the learning record cannot be saved.
 
-Use a small table:
+Start the record with the settings and the skip log:
+
+```markdown
+Intensity: standard (since 2026-12-07; reason: default)
+
+| Date | Task type | Check skipped | Reason given |
+| --- | --- | --- | --- |
+```
+
+Then keep a small concept table:
 
 | Concept | Evidence and date | Current observation | Next practice |
 | --- | --- | --- | --- |
 
 Use observations such as gap observed, explained after instruction, applied to a new case, or retained on a later task.
-Also record the hint step the human needed, a large difference between confidence rating and result, and check overrides.
+Also record the hint step the human needed, a large difference between confidence rating and result, and skipped checks.
+Keep only the last ten skip rows. Count consecutive skips from the newest row.
 Base each observation on an actual human answer. Do not invent progress or record model answers as human evidence.
 Update the existing concept row to keep the record short.
 Store generalized concepts and concise evidence, without proprietary code, ticket contents, or personal performance rankings.
@@ -67,9 +77,13 @@ Use an incorrect answer to select the next practice step, not as a penalty.
 Reduce support as understanding grows. Support that helps a beginner can slow down a person who already knows the concept.
 
 - Retained concept: ask one check question or none. Skip the human-approach step for that concept.
+  A concept counts as retained for 60 days after its last adequate answer. After that, treat it as applied once.
 - Concept applied to a new case once: ask one question. Start hints at step 2 or skip them.
 - Gap observed: use the full question budget and the full hint order.
 
 Restore full support when a retained concept receives an incorrect answer.
+The random deep sample can still select a retained concept. That occasional recheck shows whether it is still retained.
+Fading applies to general concepts. The light handoff question about the specific change never fades.
+Low prior knowledge is a reason for more support, not less. Unrestricted AI help tends to widen the gap for beginners.
 Repeated confidence that is higher than the results is a reason to keep support, even for a retained concept.
 These notes support learning. They do not certify ability or establish a causal effect from this workflow.

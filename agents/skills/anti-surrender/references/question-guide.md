@@ -1,11 +1,13 @@
 # Question Guide
 
 Use these forms with actual source locations, inputs, and expected behavior.
-Choose the smallest set that covers the critical claims.
+Choose the smallest set that covers the critical claims. A light check uses one question.
+Rotate forms across checks and tasks. A repeated form becomes routine and gets less attention.
 Use open questions about context, architecture, and technical choices. Include product reasoning when relevant.
 
 | Form | Example | Sufficient answer |
 | --- | --- | --- |
+| Assumption | What must be true for this change to work, and what would show that it works? | Name the target behavior and a real constraint, dependency, or data condition |
 | Context | Which user problem does this change address, and what evidence would show improvement? | Separate the requested feature from the problem and a testable outcome |
 | Architecture | Trace a request across the affected components. Where does each component own data or decisions? | Explain real boundaries, dependencies, and the condition that must remain true |
 | Technical choice | Why does this approach fit these constraints? When would an alternative be better? | Connect the chosen mechanism to a real constraint and a concrete trade-off |
@@ -16,7 +18,16 @@ Use open questions about context, architecture, and technical choices. Include p
 | Check a test | Which test fails if this protection disappears? What would that failure show? | Connect the assertion to the protection; identify missing coverage honestly |
 | Transfer | A second worker starts at the same time. Does your previous answer still hold? | Explain ordering and the relevant lock, constraint, or missing protection |
 | Compare | Which rejected design becomes useful if this constraint changes? | Connect a real trade-off to the changed constraint |
+| Debug without AI | This fails in production next month and no assistant is available. Where do you look first, and why? | Name a concrete log, test, or code path and the failure it would reveal |
+| Riskiest decision | Which decision in this change is most likely to be wrong? What would show it? | Name a real decision, the condition that breaks it, and a way to detect it |
 | Recover | The schema change is live. Can the old application version still run? | Explain compatibility, data state, and recovery limits |
+
+## Question quality
+
+Generate each question from the actual diff and the task, not from a generic concept list.
+Before asking, try to answer the question from general knowledge alone. If that works, replace the question.
+Prefer the riskiest parts of the change: logic, authorization, state, data, and contracts.
+Keep questions answerable in a few lines. The cost of answering should stay low.
 
 ## Assessment
 
@@ -52,7 +63,9 @@ Never insert a defect into production code merely to test the human.
 
 Try the workflow on real, noncritical code changes before making it a team requirement.
 Include work with and without PRs.
-Track review time, gaps found, disputed assessments, and unnecessary interruptions.
+Track review time, gaps found, disputed assessments, skips, and unnecessary interruptions.
+The random deep sample gives a rough comparison: compare gaps found in sampled deep checks with gaps found in light checks.
+Do not tune the process by annoyance alone. The most effective forcing designs are often the least liked.
 With participant agreement, ask one new scenario later to check retained understanding.
 Use a separate human assessment to inspect a sample of model grades.
 Compare similar changes and experience levels. A before-and-after comparison alone does not establish causation.
