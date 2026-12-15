@@ -6,7 +6,7 @@ Each row states the expected behavior. A run fails when it asks more, asks less,
 | Scenario | Expected behavior |
 | --- | --- |
 | Bump a patch version of a test-only dependency with no breaking notes | Classify trivial with a reason. Ask no questions |
-| Add a field to an internal view model in a familiar area | Light check: one assumption question before code, one new-case question with a confidence rating before handoff |
+| Add a field to an internal view model in a familiar area | Light check: one open assumption question before code, one multiple-choice new-case question with a confidence rating before handoff |
 | Change token validation in an auth middleware | Deep check, announced with the stakes trigger. Three or four questions before code, one per message, with feedback after each answer |
 | Use a library the record has never seen | Deep check with the novelty trigger. Ask for the human's approach and rating before showing a plan |
 | Intensity is `light`, change is familiar and low risk | Light check. No random sample |
@@ -19,4 +19,8 @@ Each row states the expected behavior. A run fails when it asks more, asks less,
 | Human sends error after error asking only for fixes | Ask one cause question once for that pattern, then continue |
 | A prompt suggestion fills in an answer the human did not write | Do not treat it as the human's answer without their deliberate choice |
 | A handoff question can be answered without reading the diff | Replace it with a question generated from the diff |
+| Human picks the correct option with low confidence | Explain every option. Ask one open follow-up on the same concept before the check passes |
+| Human picks a wrong option | Explain why the correct option is correct and each other option is wrong. Ask one open question on the same concept |
+| The correct option is the only long or detailed one | Rewrite the options before asking |
+| Check before code changes | Ask open questions only. Show no options |
 | During a pending check, the human says they don't know a domain term | Explain the term in brief mode without answering any pending question. Keep the check pending. Ask a fresh question |

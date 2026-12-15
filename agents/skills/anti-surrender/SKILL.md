@@ -1,6 +1,6 @@
 ---
 name: anti-surrender
-description: Check human understanding and build technical and product skills during coding tasks, with or without Jira or a PR. Ask one short question before nontrivial code changes and one before handoff; run a deeper check when risk, novelty, a learning gap, or a random sample calls for it. Require an answer or a recorded skip before any PR, including drafts. Exempt verified trivial changes.
+description: Check human understanding and build technical and product skills during coding tasks, with or without Jira or a PR. Ask one short open question before nontrivial code changes and one multiple-choice question before handoff; run a deeper check when risk, novelty, a learning gap, or a random sample calls for it. Require an answer or a recorded skip before any PR, including drafts. Exempt verified trivial changes.
 ---
 
 # Anti Surrender
@@ -52,7 +52,8 @@ Ask the light questions after the fix. Keep evidence, verification, and limits c
 
 Ask before you show a plan or code. Answers made before seeing an AI solution show what the human actually knows.
 Use task-specific questions that require an explanation or prediction.
-Avoid multiple-choice questions, yes/no questions, and "does this make sense?" checks.
+Use open questions here. Avoid multiple-choice questions, yes/no questions, and "does this make sense?" checks.
+Options would show candidate solutions before the human gives their own.
 Keep proposed solutions and model answers out of the questions.
 Wait for actual human answers before editing code, tests, or behavior-related configuration.
 Read-only inspection can continue while answers are pending.
@@ -164,7 +165,8 @@ Ask one question at a time and wait for the human's answer. Give feedback after 
 
 ### Light check
 
-Ask one question about a new case that the ledger did not already solve: a prediction, a failure, or a caller that could break.
+Ask one multiple-choice question about a new case that the ledger did not already solve: a prediction, a failure, or a caller that could break.
+Build it as described in [Multiple-choice questions](#multiple-choice-questions).
 Before the human answers, ask how sure they are: low, medium, or high.
 Never fade this question: understanding of the specific change is always checked.
 
@@ -176,11 +178,23 @@ For concepts that the learning record marks as retained, use one check question 
 Explain any category that does not apply; avoid questions invented merely to fill a category.
 Include:
 
-- One new case, with a low, medium, or high confidence rating before the answer.
+- One new case, as a multiple-choice or an open question, with a low, medium, or high confidence rating before the answer.
 - One question about debugging or changing this code without AI help.
 - A request to name the decision most likely to be wrong, and why.
 
 Prioritize failure prediction, affected dependencies, test limits, and the reason for important decisions.
+Keep the debugging and riskiest-decision questions open: they have no natural list of options.
+
+### Multiple-choice questions
+
+Use multiple choice only in this handoff check.
+Write three or four options. Make every wrong option a realistic mistake about this code: a wrong branch, a missed caller, or a wrong data condition.
+Keep the options similar in length and detail. Vary the position of the correct one. Never use "all of the above" or "none of the above".
+Before asking, check that the correct option cannot be picked from its wording alone. If it can, rewrite the options.
+Ask for the confidence rating together with the options, before the answer.
+When the harness offers a choice tool, such as buttons, use it. A click is the human's deliberate choice; a prompt suggestion is not.
+Right after the answer, explain why the correct option is correct and why each other option is wrong.
+If the answer is wrong, or correct with low confidence, ask one open question of one line about the same concept.
 
 ### Assess
 
@@ -193,7 +207,9 @@ After two unsuccessful attempts on one concept in a deep check, offer a focused 
 If the human wants to practice the concept, follow the [Socratic practice guidance](#brief-socratic-practice).
 Verify disputed question premises against evidence. Use human review when an important dispute remains unresolved.
 
-The check passes when the new case receives a correct, reasoned prediction and, in a deep check, critical behavior is correctly explained.
+The check passes when the new case receives a correct prediction and, in a deep check, critical behavior is correctly explained.
+A multiple-choice answer counts as correct when the option is right and the confidence is medium or high,
+or when the option is right with low confidence and the open follow-up is also right.
 Resolve other material gaps through instruction and a new question before recording completion.
 If an answer exposes a defect, fix it and repeat affected questions against the corrected result.
 Passing this check does not replace code review or prove software correctness.

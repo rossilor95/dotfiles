@@ -81,6 +81,27 @@ No cited study validates this complete code-change workflow or its question coun
   A follow-up with 57 developers. METR calls its speed estimates weak evidence because many developers withheld tasks they did not want to do without AI.
   Reluctance to work without AI can itself indicate dependence. It does not measure skill.
 
+## Question Format
+
+These studies use classroom or laboratory learning material, not code review.
+
+- [Smith and Karpicke, Retrieval Practice with Short-Answer, Multiple-Choice, and Hybrid Tests](https://doi.org/10.1080/09658211.2013.831454).
+  Across four experiments the format made little difference. Short-answer and hybrid questions helped more only when initial recall usually succeeded.
+- [Adesope, Trevisan, and Sundararajan, Rethinking the Use of Tests](https://education.wsu.edu/documents/2018/01/rethinking-use-tests.pdf/).
+  Meta-analysis: multiple-choice and mixed-format practice tests were among the most effective formats. Many included studies used simple material.
+- [Little, Bjork, Bjork, and Angello, Multiple-Choice Tests Exonerated](https://doi.org/10.1177/0956797612443370).
+  With competitive wrong options, multiple choice triggered retrieval and also helped recall of facts about the wrong options. Basis for realistic wrong options.
+- [Kang, McDermott, and Roediger, Test Format and Corrective Feedback](https://www.gwern.net/docs/spaced-repetition/2007-kang.pdf).
+  With corrective feedback, short-answer questions gave the best retention; without feedback, multiple choice did better.
+  Basis for immediate feedback on every option and for the open follow-up after a wrong or unsure answer.
+- [Marsh, Roediger, Bjork, and Bjork, The Memorial Consequences of Multiple-Choice Testing](https://doi.org/10.3758/BF03194051).
+  Reading wrong options can lead people to recall them later as true. Basis for explaining why each wrong option is wrong.
+- [Two-tier diagnostic tests](https://core.ac.uk/download/195657903.pdf), following Treagust (1988), pair a choice with its reason to separate understanding from guessing.
+  Some designs add a confidence rating. Basis for the follow-up after a correct but unsure answer.
+
+The check before code stays open because options would show candidate solutions; that follows from the research on confidence after AI advice, not from these studies.
+That an AI-written correct option can betray itself through its wording is our inference, not a tested finding.
+
 ## Interruption and Habituation
 
 - [Yang and colleagues, Testing (Quizzing) Boosts Classroom Learning](https://doi.org/10.1037/bul0000309).
@@ -142,6 +163,7 @@ These are practice reports and open-source designs, not evaluations.
 
 The trivial-change exemption, two checks, three-to-five questions, two-attempt limit, and change record are design choices.
 The three-step hint order, the fading levels, and the low-medium-high confidence rating are also design choices.
+So are the multiple-choice handoff question, its option rules, and the open follow-up after a wrong or unsure answer.
 So are the light and deep depths, the depth triggers, the one-in-four sample, the three-skip escalation, the 60-day retention window, and the weekly intensity question.
 Use pilot results to adjust them.
 Do not invent a confidence percentage or claim that the assistant can read a person's mental state.

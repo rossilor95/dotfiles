@@ -40,7 +40,7 @@ Use at least one scenario that the explanation did not already solve.
 Ask about intended behavior and actual behavior separately when they differ.
 Use source evidence to settle disputes. Escalate important disputes to another human.
 Avoid trivia, function-name recall, suggested answers, and unsupported hypothetical defects.
-Avoid multiple-choice questions and binary confirmation questions.
+Avoid binary confirmation questions. Use multiple choice only for the handoff question about a new case, as the skill describes.
 For product questions, accept several defensible answers. Ask for evidence and trade-offs rather than a model's preferred opinion.
 Ask about recovery only when the change needs a recovery path.
 For pure logic, focus on inputs, outputs, and boundary conditions.
@@ -58,6 +58,11 @@ The human must explain the complete protection or identify where it fails.
 After instruction, change the scenario: two workers retry at the same time.
 Assess the new prediction using actual concurrency control.
 Never insert a defect into production code merely to test the human.
+
+Multiple-choice version at handoff: "The provider charged the card, the response timed out, and the retry sends the same idempotency key. What does the customer see?"
+Options: one charge; two charges, because the key expired before the retry; an error, because the provider rejects the repeated key;
+one charge but no order, because the order write failed after the charge.
+Pick the correct option from verified behavior. Each wrong option must be a failure that a different implementation would really show.
 
 ## Pilot
 
