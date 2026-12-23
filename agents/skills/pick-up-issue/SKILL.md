@@ -113,7 +113,7 @@ Use a plain reference such as `Refs: <issue URL>` by default.
 Use closing keywords or a link that closes the issue on merge only when that behavior is requested.
 Apply the same linking rule to new commit messages.
 
-Review the final diff, push the issue branch, and create or update its PR with an explicit base branch.
+Use create-pr's verified result for the next tracker step. If publication is still pending or verification failed, keep dependent tracker writes pending. When publishing directly, follow the same rules for draft state, live body edits, and read-back.
 If required validation is blocked, apply the same check outcomes before creating an authorized draft PR.
 State what remains unverified. A draft is not proof that the issue's acceptance checks passed.
 Attach the PR to the current chat when the app supports PR attachments.

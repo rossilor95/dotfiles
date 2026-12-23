@@ -16,7 +16,7 @@ For PRs that only update dependency versions, use this description rule instead 
 - Include the official changelog for every release between those versions, with source links.
 - Verify versions against the diff. If no official changelog exists, state that fact.
 - Keep required repository template sections and the related issue link.
-- Limit the explanation to versions and the changelog. Omit motivation, implementation plans, and validation summaries unless explicitly requested.
+- Limit the explanation to versions and the changelog. Keep the body focused on the version change. Include required template content and any validation blocker that reviewers need to know about.
 - A dependency bump needs no separate intent question. Continue with the existing authorization and issue context.
 
 ### Core Rules
@@ -74,31 +74,12 @@ Use the base and head repository/branch pairs supplied by the calling workflow. 
 
 Read an existing PR by its URL when known. Otherwise, list open PRs in the target repository for the head branch and match the head repository as well. Inspect the live base before editing. Preserve the existing destination unless the user requests retargeting. Resolve conflicting destinations or ambiguous matches before writing. A failed lookup leaves the PR's existence unknown.
 
-#### 4. Prepare the issue branch
+#### 4. Isolate the intended change before committing
 
-Commit authorized changes on the verified head. Compare against the fetched base in the next step before publishing the branch. Keep the two repository/branch pairs distinct.
-
-#### 4.5. Validate diff matches intent
-
-Before writing the PR description, review the actual diff to ensure it matches the user's intent:
-
-1. Run `git diff <fetched-base-ref>...HEAD --stat` to see all files changed
-2. Compare the changed files against what the user discussed in this session
-3. If there are **unexpected files** — files changed that weren't part of the conversation — STOP and warn the user:
-
-```
-I notice the diff includes changes to files we didn't discuss:
-- <unexpected file 1>
-- <unexpected file 2>
-
-These may be leftover changes from a previous session. Should I:
-1. Proceed with all changes in one PR
-2. Help you split these into separate commits/PRs
-3. Exclude them (you'll need to stash or reset those files)
-```
-
-4. Only proceed to step 5 once the user has confirmed the diff is intentional
-5. When writing the PR description, base the approach/implementation section on the **actual diff**, not just the conversation context
+1. Inspect the branch, push destination, `git status --short --branch --untracked-files=all`, `git diff --cached`, and `git diff`. Inspect the relevant untracked files and any existing commits since the fetched base. A branch diff alone omits local changes.
+2. If the current branch is the base in the same repository, create a topic branch before making any commit. Preserve the user's files and index. When the current history or staging area mixes unrelated work, use a separate worktree from the verified base and transfer only the intended commits, paths, or hunks. Ask about ambiguous changes only when the evidence cannot establish their scope.
+3. Stage the scoped changes explicitly and inspect the staged patch before committing. Keep unrelated changes, including staged personal files, in their original state. Follow repository rules for commit and PR titles and attribution. If the branch already contains the intended commits, use them directly.
+4. Review the actual publishable range with `git diff <fetched-base-ref>...HEAD` and inspect the commits it contains. Publish only once that range matches the authorized scope and the applicable understanding check covers it.
 
 #### 4.55. Find related issues (GitHub/Jira)
 
@@ -125,7 +106,7 @@ Start here only when the issue is unknown. Reuse a ticket supplied by the user o
    ```
    Prefer multiple short targeted searches over one broad one. If the first search returns nothing, try different keywords (function name, error message text, affected CLI flag) before giving up.
 
-5. **Jira** — if the repo or its agent instructions (`AGENTS.md`, `CLAUDE.md`, or similar) reference a Jira project key (e.g. `PROJ-`, `ABC-`), and a Jira tool, skill, or MCP server is available, search there. Otherwise ask the user directly.
+5. **Jira** — if the repo or its agent instructions (`AGENTS.md`, `CLAUDE.md`, or similar) reference a Jira project key (e.g. `PROJ-`, `ABC-`), and a Jira tool, skill, or MCP server is available, search there. If the tracker is unavailable, use other task evidence and ask only if the missing reference matters.
 
 Treat branch names, commit messages, and search results as leads. Compare the candidate's symptom, reproduction, or acceptance criteria with the actual change. Ask one question if the match is ambiguous. If a credible candidate turns up outside the agreed issue scope, confirm its inclusion. If there is no supported match, omit the reference unless the repository requires one. Follow Core Rule 7 for both the PR body and new commit messages. Leave existing commit history intact.
 
@@ -177,25 +158,31 @@ ls .github/PULL_REQUEST_TEMPLATE/*.md 2>/dev/null
 
 **Core Rules interaction:** When a template is present, its structure wins over the default anti-patterns in Core Rule 6 — if the template has `## Files Changed` or `## Test Plan`, fill them. Core Rules 1-5 (no fabricated intent, no code narration, thoroughness/conciseness) still apply.
 
+**Reviewer-facing material.** Follow the selected template, or write one to three short paragraphs when no template applies. Include a plan only when the user requests it or the template calls for one. Summarize the relevant decisions from the task's identified plan in the appropriate section. Publish a full plan only when the user explicitly requests that exact document in full. Keep local planning notes and unrelated files private. Never search recent plan directories for material to publish.
+
 #### 5. Create or update PR
 
 Use `gh` CLI for all PR operations:
 
 Push authorized commits to the verified head if needed. Recheck the PR identified in step 3. Reuse an existing PR whose head and base match. After a create timeout, look it up again by both repositories and branches before retrying. Update its description only when needed.
 
-**Create new PR:**
+**New PR.** Use the verified destination and write the reviewer-facing description to a body file. For an authorized draft, create it as a draft on the first write:
 
 ```bash
-gh pr create --repo "<base-repository>" --base "<base-branch>" --head "<head-selector>" --title "<title>" --body-file "<body-file>"
+gh pr create --repo "<base-repository>" --base "<base-branch>" --head "<head-selector>" --title "<title>" --body-file "<body-file>" --draft
 ```
 
-**Update existing PR:**
+For a ready PR, omit `--draft`. Include any material validation blocker in the body, even for a dependency bump. Preserve an existing PR's draft state unless the user authorized a transition.
+
+**Existing PR.** Read the live body by its verified URL. Start with that text and change only the passages affected by this request. Preserve reviewer notes, completed checklist items, links, and other human edits. If intent or ownership of an edit is unclear, leave it in place and clarify the conflict. Skip the edit if the result is identical. Immediately before saving, reread the body. If it changed, reapply the scoped edit to the latest text. Use `gh pr edit "<verified-pr-url>" --body-file "<merged-body-file>"` for the resulting update. After an uncertain response, read back the current state before retrying.
+
+**Return the observed result.** After a create, edit, or no-op, read the PR by URL and verify the actual head and base repositories and branches, draft status, title, and requested body changes. For example:
 
 ```bash
-gh pr edit "<verified-pr-url>" --body-file "<body-file>"
+gh pr view "<verified-pr-url>" --json url,baseRefName,headRepositoryOwner,headRepository,headRefName,isDraft,title,body
 ```
 
-**Reviewer-facing material.** Follow the selected template, or write one to three short paragraphs when no template applies. Include a plan only when the user requests it or the template calls for one. Summarize the relevant decisions from the task's identified plan in the appropriate section. Publish a full plan only when the user explicitly requests that exact document in full. Keep local planning notes and unrelated files private. Never search recent plan directories for material to publish.
+Identify the base repository from the verified PR URL. Return the URL, branch pair, observed draft state, and any blocker to the user or caller. If verification fails or the state differs, report the discrepancy before downstream tracker updates.
 
 **Avoid accidental issue links:** On GitHub, `#` followed by a number (e.g., `#1`, `#42`) automatically creates a hyperlink to the issue/PR with that number. Only use `#NUMBER` when intentionally linking to an issue or PR. Never use it in prose like "the #1 cause" or "#3 priority" — rephrase instead (e.g., "the top cause", "third priority"). If a literal `#` before a number is unavoidable, escape it with a backslash (`\#1`).
 
@@ -208,7 +195,7 @@ gh pr edit "<verified-pr-url>" --body-file "<body-file>"
 
 | Don't | Why |
 |-------|-----|
-| Fabricate intent | User didn't explain why -> ASK, don't invent |
+| Fabricate intent | Use the request, issue, or handoff. Ask only about a material gap |
 | Ignore the repo's PR template | The template is the reviewers' explicit ask — always follow it |
 | Scaffold `# What / # Why / # How` on untemplated repos | Imposed headers on a short PR are noise |
 | List files changed (untemplated) | GitHub already shows this — unless the template asks for it |
@@ -219,7 +206,7 @@ gh pr edit "<verified-pr-url>" --body-file "<body-file>"
 | Describe intent, not diff | PR description must reflect the ACTUAL changes, not just what was discussed |
 | Use `#NUMBER` in prose | `#42` links to issue 42 — only use for intentional references, rephrase otherwise |
 | Open a PR with no issue link when one exists | Orphan release notes, harder triage, loss of `why` context in `git blame` — always search (step 4.55) before giving up |
-| Guess or fabricate an issue number | `Fixes #NNN` auto-closes on merge — a wrong number closes an unrelated ticket. Confirm with the user before citing |
+| Guess or fabricate an issue number | `Fixes #NNN` auto-closes on merge — a wrong number closes an unrelated ticket. Verify the issue identity and use a neutral link by default |
 
 ### Examples
 
