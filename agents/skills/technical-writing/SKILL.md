@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: Write or revise technical documentation, procedures, runbooks, and system descriptions. Includes practical Simplified Technical English rules for English prose.
+description: Write or revise technical documentation, procedures, runbooks, and system descriptions. Explain algorithms and decision logic with pseudocode. Includes practical Simplified Technical English rules for English prose.
 ---
 
 # Technical writing
@@ -14,6 +14,7 @@ For a ticket or code explanation, read the ticket, comments, relevant parent and
 - **Reader (`RULE-01`).** Identify who will read the text and what they need to do or understand. Give the purpose before the mechanics. At first use, define each unfamiliar term in a sentence the reader can already understand. For a long explanation, open with one sentence that shows how the parts fit together.
 - **Evidence (`RULE-H`, `RULE-08`).** Support factual claims with a verified source, measurement, or specific observation. Match the strength of the claim to the evidence. “The error stopped after the restart” records an observation. Attributing the fix to the restart requires evidence of the cause. Mark inferences and flag missing facts.
 - **Mechanisms (`RULE-02`, `RULE-03`).** Establish normal behavior before explaining a failure. Trace events in order, one step per sentence. Show who acts, what triggers the action, and what changes. If timing determines the outcome, explain why one event runs first, the state the next event sees, and which remaining paths could change the result. Replace vague verbs such as “handles” with the actual operation or identify what remains unknown. Give specific values when the source provides them.
+- **Pseudocode.** Use pseudocode by default to explain logic, especially when an outcome depends on branches, repetition, or state changes. Use it elsewhere whenever it makes the explanation easier to follow. A single clear sentence is enough for a simple rule. Follow the [local pseudocode conventions](references/pseudocode.md).
 
 ## Draft and revise
 
