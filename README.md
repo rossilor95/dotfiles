@@ -11,6 +11,7 @@ Each harness reads the same `SKILL.md` files.
 | `create-pr` | Open a PR whose description explains intent, follows the repo template, and links the issue. |
 | `anti-surrender` | Check human understanding before code changes and before handoff: light by default, deeper on risk or novelty. |
 | `explain-from-basics` | Explain a ticket, system, or concept from first principles: define each term before using it, fit one screen. Used in brief mode by `anti-surrender`. |
+| `technical-writing` | Write technical procedures and explanations using self-contained guidance drawn from ASD-STE100 Issue 9 for English prose. |
 
 `agents/openai.yaml` files hold Codex UI metadata. Other harnesses ignore them.
 

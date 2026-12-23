@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Writing"
+  short_description: "Write clear procedures and technical explanations"
+  default_prompt: "Use $technical-writing to revise this technical document."
