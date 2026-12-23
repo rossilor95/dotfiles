@@ -1,25 +1,25 @@
 # Question Guide
 
 Use these forms with actual source locations, inputs, and expected behavior.
-Choose the smallest set that covers the critical claims. A light check uses one question.
+Choose the smallest set that covers the critical claims. A light check starts with one question. Use the sufficient-answer column to assess the reply. Ask for a missing element only on a later turn.
 Rotate forms across checks and tasks. A repeated form becomes routine and gets less attention.
 Use open questions about context, architecture, and technical choices. Include product reasoning when relevant.
 
 | Form | Example | Sufficient answer |
 | --- | --- | --- |
-| Assumption | What must be true for this change to work, and what would show that it works? | Name the target behavior and a real constraint, dependency, or data condition |
-| Context | Which user problem does this change address, and what evidence would show improvement? | Separate the requested feature from the problem and a testable outcome |
-| Architecture | Trace a request across the affected components. Where does each component own data or decisions? | Explain real boundaries, dependencies, and the condition that must remain true |
-| Technical choice | Why does this approach fit these constraints? When would an alternative be better? | Connect the chosen mechanism to a real constraint and a concrete trade-off |
-| Product assumption | Which assumption could make this feature unnecessary, and how could we test it cheaply? | Identify a plausible assumption and a practical observation or experiment |
+| Assumption | Under what condition should this change produce the requested result? | Name the target behavior and a real constraint, dependency, or data condition |
+| Context | What would a user observe if this change solved their problem? | Connect the requested change to an observable outcome |
+| Architecture | Which component owns the decision on this request path? | Identify the boundary that matters on this path |
+| Technical choice | Which constraint makes this approach appropriate? | Connect the chosen mechanism to a real constraint |
+| Product assumption | Which observation would challenge the need for this feature? | Identify evidence that bears on a plausible assumption |
 | Predict | A request commits, but its response is lost. What happens when the caller retries? | Trace the second request, stored result, and side effects |
 | Explain a condition | Which check prevents one customer from reading another customer's record? | Name the real check, execution path, and limits |
 | Find a failure | Which existing caller fails if this field becomes optional? | Identify a real caller and show the failing input |
-| Check a test | Which test fails if this protection disappears? What would that failure show? | Connect the assertion to the protection; identify missing coverage honestly |
+| Check a test | Which assertion would catch the loss of this protection? | Connect the assertion to the protection or identify missing coverage |
 | Transfer | A second worker starts at the same time. Does your previous answer still hold? | Explain ordering and the relevant lock, constraint, or missing protection |
 | Compare | Which rejected design becomes useful if this constraint changes? | Connect a real trade-off to the changed constraint |
-| Debug without AI | This fails in production next month and no assistant is available. Where do you look first, and why? | Name a concrete log, test, or code path and the failure it would reveal |
-| Riskiest decision | Which decision in this change is most likely to be wrong? What would show it? | Name a real decision, the condition that breaks it, and a way to detect it |
+| Debug without AI | Which log would distinguish these two failure paths? | Name a concrete observation that distinguishes the paths |
+| Riskiest decision | Which assumption makes this decision risky? | Identify a condition that would break a real decision |
 | Recover | The schema change is live. Can the old application version still run? | Explain compatibility, data state, and recovery limits |
 
 ## Question quality

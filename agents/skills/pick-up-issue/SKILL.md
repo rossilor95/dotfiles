@@ -42,7 +42,7 @@ If the issue is closed or its PR is merged, confirm that further work is needed 
 
 Load the installed `anti-surrender` skill, normally at `../anti-surrender/SKILL.md` relative to this skill.
 Use that skill to classify the change after reading the issue and relevant code.
-For nontrivial work, complete its first understanding check with the human before editing code, tests, or behavior-related configuration.
+For nontrivial work, wait for anti-surrender to record the first check as `complete` or explicitly `skipped` before editing code, tests, or behavior-related configuration.
 Base questions on this issue's acceptance checks, important constraints, and affected code.
 Use open questions about product context, existing architecture, and technical choices, as applicable to this issue.
 Wait for actual human answers. Record an honest gap, explain the context, and ask a fresh question when needed.
@@ -53,7 +53,7 @@ If `anti-surrender` is unavailable, report the missing skill and pause nontrivia
 
 ## 2. Start the issue
 
-For nontrivial work, wait until the first understanding check is complete before assignment or status changes.
+For nontrivial work, keep assignment and status changes pending while the first check is pending.
 Resolve the authenticated account for the selected tracker when the user says "me".
 Do not assume the Git author, Jira account, and GitHub account are the same person.
 Assign the issue to that account, unless the user names another assignee.
@@ -91,10 +91,10 @@ If implementation cannot continue, report the blocker and completed work. Do not
 
 ## 4. Commit and open the PR
 
-For nontrivial work, complete `anti-surrender`'s final understanding check against the finished change before creating any PR.
+For nontrivial work, use `anti-surrender`'s final understanding check against the finished change before creating any PR.
 Ask about actual behavior, important choices, affected dependencies, and a new failure case.
 Include product reasoning and architecture when relevant. Use `anti-surrender` to record learning gaps and the next practice step.
-Keep PR creation pending until the human passes. This includes draft PRs and validation-blocked PRs.
+Use the recorded outcome for the current diff. `pending` holds PR creation. `complete` or an explicit, recorded `skipped` permits an already authorized PR, including a draft. Report a skip as a skip.
 Local tests, local commits, and PR text preparation may continue within existing authorization.
 Before creating the PR, confirm that the current diff still matches the checked result.
 Repeat affected questions after material changes. Keep the assessment rules in `anti-surrender` rather than duplicating them here.
@@ -115,7 +115,7 @@ Use closing keywords or a link that closes the issue on merge only when that beh
 Apply this rule to commit messages too. It overrides the generic closing-keyword defaults in `create-pr`.
 
 Review the final diff, push the issue branch, and create or update its PR with an explicit base branch.
-If required validation is blocked, use a draft PR only after the applicable understanding checks are complete.
+If required validation is blocked, apply the same check outcomes before creating an authorized draft PR.
 State what remains unverified. A draft is not proof that the issue's acceptance checks passed.
 Attach the PR to the current chat when the app supports PR attachments.
 Verify the PR URL, base, title, description, and draft state after creation.

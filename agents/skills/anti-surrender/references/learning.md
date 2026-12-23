@@ -43,23 +43,24 @@ Create or update it only within the available write permissions.
 If access is unavailable, keep the note in the conversation and report the persistence limit.
 Do not block the coding task merely because the learning record cannot be saved.
 
-Start the record with the settings and the skip log:
+Keep the settings and the ten most recent resolved task checks in order:
 
 ```markdown
 Intensity: standard (since 2026-12-07; reason: default)
 
-| Date | Task type | Check skipped | Reason given |
-| --- | --- | --- | --- |
+| Date | Task or session reference | Phase | Outcome (complete or skipped) | Reason if given |
+| --- | --- | --- | --- | --- |
 ```
 
 Then keep a small concept table:
 
-| Concept | Evidence and date | Current observation | Next practice |
-| --- | --- | --- | --- |
+| Concept | Evidence and date | Help used (independent or assisted, with hint) | Confidence if stated | Current observation | Next practice |
+| --- | --- | --- | --- | --- | --- |
 
 Use observations such as gap observed, explained after instruction, applied to a new case, or retained on a later task.
-Also record the hint step the human needed, a large difference between confidence rating and result, and skipped checks.
-Keep only the last ten skip rows. Count consecutive skips from the newest row.
+Record what the human answered and which help they used on that attempt. Confidence is optional calibration data. Keep practice observations separate from task-check outcomes.
+
+Record each resolved task check once, including on resume. Count consecutive `skipped` outcomes backwards from the newest entry until the first `complete`. A completed check resets the streak. A pending check, trivial exemption, clarification, or exercise does not add an outcome. Keep historical skip-only rows as history. Start the new streak from verified consecutive outcomes in the conversation or outcome log; isolated legacy rows cannot establish continuity.
 Base each observation on an actual human answer. Do not invent progress or record model answers as human evidence.
 Update the existing concept row to keep the record short.
 Store generalized concepts and concise evidence, without proprietary code, ticket contents, or personal performance rankings.

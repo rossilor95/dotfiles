@@ -8,6 +8,7 @@ description: Check human understanding and build technical and product skills du
 Keep the human responsible for the problem, design, and result.
 Use two understanding checks for nontrivial work: one before code changes and one before handoff. A PR is optional; the checks are not PR-specific.
 Keep each check light by default. Run a deep check only when a trigger in step 1 applies.
+Anti-surrender owns the task check and its outcome. Ask at most one question or task per turn across all three skills, then wait. Give any feedback before the next question. A prediction, its justification, a confidence rating, and an offer of practice are separate prompts.
 Base this process on the `general.md` and `coding.md` prompts in [cognitive-surrender](https://github.com/mmarseglia/cognitive-surrender/tree/main/prompts).
 The checks, their depth, and the triggers are our extension. They are not a validated protocol from that project or the research.
 Read [the learning guide](references/learning.md) when selecting learning goals, reading the intensity, or recording progress.
@@ -61,20 +62,18 @@ Opening a branch or assigning an issue does not satisfy this check.
 
 ### Light check
 
-Ask one question that a one-line answer can satisfy. Prefer the assumption form:
-"What must be true for this change to work, and what would show that it works?"
+Ask one question that a one-line answer can satisfy. For example, “Under what condition should this change produce the requested result?”
 Adapt it to the task. When the task changes product behavior, connect it to the user outcome.
 Give short feedback on the answer before planning.
 The check passes when the answer identifies the target behavior and a real constraint or assumption.
-An honest "I don't know" is valid: explain the missing context in a few lines, then plan.
-Use `explain-from-basics` in brief mode for that explanation, if available.
+If the human says “I don't know” about a required point, keep the check pending. Follow [Help during a pending check](#help-during-a-pending-check). Plan after the fresh answer meets the criteria or the human explicitly skips. If an earlier answer already meets the criteria, clarify an incidental term and keep credit for that answer.
 If the answer shows that the human misunderstands the target behavior, switch to the deep check.
 
 ### Deep check
 
 Ask the human to explain these points in their own words:
 
-- What behavior should change, and what would show that it works?
+- What observable result would show that the requested behavior changed?
 - What important behavior or constraint must stay the same?
 - What assumption, dependency, or failure case needs attention?
 
@@ -82,8 +81,7 @@ Include one architecture question about the existing flow, component boundary, o
 Use three or four questions in total. Use fewer for concepts that the learning record marks as retained.
 Ask one question at a time and wait for the human's answer. Give feedback after each answer before the next question.
 
-When the task has a learning goal, also ask for the human's approach: where they would change the code, and which risk they see.
-Ask how sure they are of that approach: low, medium, or high. Record the rating for comparison at handoff.
+When the task has a learning goal, use the relevant architecture or risk question to elicit the human's approach. Record any stated confidence separately for calibration at handoff.
 If the human is blocked, give hints in this order. Stop at the first step that unblocks them:
 
 1. Where to look: a file, a function, or a test.
@@ -99,17 +97,14 @@ Record remaining unknowns with a concrete way to resolve them.
 Resolve unknowns that determine scope or required behavior before editing dependent code.
 If the human already saw an AI solution, record that exposure rather than claim an independent starting view.
 
-### Brief Socratic practice
+### Help during a pending check
 
-If a focused hint leaves a conceptual gap during either check, offer brief Socratic practice on that concept.
-If the human opts in, ask one question about a new case.
-If needed, give one focused hint and ask one follow-up question.
+Keep the phase, valid answers, and unresolved criterion when changing skills. Delegate only the help the human needs.
 
-Use `guided-practice` when the human explicitly asks for a practice exercise or structured tutoring and the skill is available.
-Give the tutor the concept and the human's earlier answers as context.
+- **Clarification.** Use [explain-from-basics](../explain-from-basics/SKILL.md) in brief and pending-check modes together. Supply the term and the point the human must still work out. Explain the prerequisite with a generic example and return the turn to anti-surrender. If the skill is unavailable, give the same brief clarification locally.
+- **Practice.** When the human requests or accepts an exercise, hand it to [guided-practice](../guided-practice/SKILL.md). Pass the concept, earlier reasoning, help already given, and the task outcome to leave open. The tutor alone asks the exercise questions, using another case. If the tutor is unavailable, run one short exercise locally, with a focused hint and one follow-up if needed.
 
-After brief practice or when the human returns from tutoring, resume the pending check with a fresh question about the actual change.
-Retain valid earlier answers and apply the check's existing passing criteria.
+On return, preserve the help given and the learner's actual response. Only anti-surrender closes the check. For a required point still open, ask one fresh application grounded in the actual task (the finished diff at handoff). Preserve the check's question format and valid earlier answers. An explicit skip closes that check immediately, including during practice.
 
 ## 3. Implement with clear evidence
 
@@ -142,8 +137,7 @@ Ask at most once per pattern per task.
 ## 4. Check understanding before handoff
 
 Apply this check even when no PR is planned.
-Complete it before presenting nontrivial work as finished or handing it over for use or review.
-When a PR is planned, complete it before creating the PR, including a draft.
+Resolve it as `complete` or explicitly `skipped` before handoff or any authorized PR, including a draft. While it is `pending`, hold the handoff and PR.
 A request to implement, open a PR, or finish quickly does not itself satisfy this check.
 Prepare local PR text while waiting if useful; keep PR creation pending.
 
@@ -167,7 +161,6 @@ Ask one question at a time and wait for the human's answer. Give feedback after 
 
 Ask one multiple-choice question about a new case that the ledger did not already solve: a prediction, a failure, or a caller that could break.
 Build it as described in [Multiple-choice questions](#multiple-choice-questions).
-Before the human answers, ask how sure they are: low, medium, or high.
 Never fade this question: understanding of the specific change is always checked.
 
 ### Deep check
@@ -178,9 +171,9 @@ For concepts that the learning record marks as retained, use one check question 
 Explain any category that does not apply; avoid questions invented merely to fill a category.
 Include:
 
-- One new case, as a multiple-choice or an open question, with a low, medium, or high confidence rating before the answer.
+- One new case, as a multiple-choice or an open question.
 - One question about debugging or changing this code without AI help.
-- A request to name the decision most likely to be wrong, and why.
+- One question about the assumption that makes a particular decision risky.
 
 Prioritize failure prediction, affected dependencies, test limits, and the reason for important decisions.
 Keep the debugging and riskiest-decision questions open: they have no natural list of options.
@@ -191,25 +184,22 @@ Use multiple choice only in this handoff check.
 Write three or four options. Make every wrong option a realistic mistake about this code: a wrong branch, a missed caller, or a wrong data condition.
 Keep the options similar in length and detail. Vary the position of the correct one. Never use "all of the above" or "none of the above".
 Before asking, check that the correct option cannot be picked from its wording alone. If it can, rewrite the options.
-Ask for the confidence rating together with the options, before the answer.
 When the harness offers a choice tool, such as buttons, use it. A click is the human's deliberate choice; a prompt suggestion is not.
-Right after the answer, explain why the correct option is correct and why each other option is wrong.
-If the answer is wrong, or correct with low confidence, ask one open question of one line about the same concept.
+If the choice and prior answers leave the causal reasoning unclear, ask one open follow-up before revealing the reasoning. Then explain the options. After a wrong choice, give corrective feedback and use a different case for the follow-up.
 
 ### Assess
 
 Allow source code and official documentation. Request the human's own answer rather than an AI-generated answer.
 Accept plain language and valid alternatives. Assess causal understanding rather than exact wording or trivia.
-Compare each confidence rating with the result. Tell the human about a large difference.
+Grade the prediction and the evidence of causal understanding using the same criteria at every confidence level. Record assistance and any self-reported confidence separately. For calibration, accept a volunteered rating or ask for one on its own turn when useful. A missing rating never holds up a check.
 For an incorrect answer, explain the gap and ask a different case about the same concept.
 In a light check, a second incorrect answer on the same concept switches the check to deep for that concept.
 After two unsuccessful attempts on one concept in a deep check, offer a focused walkthrough and keep the check pending.
-If the human wants to practice the concept, follow the [Socratic practice guidance](#brief-socratic-practice).
+If the human wants to practice the concept, follow [Help during a pending check](#help-during-a-pending-check).
 Verify disputed question premises against evidence. Use human review when an important dispute remains unresolved.
 
-The check passes when the new case receives a correct prediction and, in a deep check, critical behavior is correctly explained.
-A multiple-choice answer counts as correct when the option is right and the confidence is medium or high,
-or when the option is right with low confidence and the open follow-up is also right.
+The check passes when the human predicts the new case correctly and the choice or their own explanation establishes the relevant cause. A deep check also requires a correct explanation of critical behavior.
+Record a successful answer that relied on help as assisted. If the helper supplied the answer to the task case, use a fresh case to establish what the human can apply. A tutor exercise alone cannot complete a task check.
 Resolve other material gaps through instruction and a new question before recording completion.
 If an answer exposes a defect, fix it and repeat affected questions against the corrected result.
 Passing this check does not replace code review or prove software correctness.
@@ -231,7 +221,7 @@ Record each change and its reason. Repeated lowering with frequent skips is a re
 
 Keep a short record in the current conversation unless another location is requested.
 Record classification, depth and trigger, human answers, important evidence, open gaps, skips, and each check's state: pending, complete, or skipped.
-For pending checks, report the exact remaining question and stop dependent actions.
+For pending checks, retain the exact remaining criterion and stop dependent actions. Put only the active skill's question to the human.
 
 Bind the final check to the actual diff, including relevant uncommitted changes.
 Record base and head revisions when available. Also identify working-tree changes that those revisions do not cover.

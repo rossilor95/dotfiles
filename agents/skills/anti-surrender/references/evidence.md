@@ -93,11 +93,11 @@ These studies use classroom or laboratory learning material, not code review.
   With competitive wrong options, multiple choice triggered retrieval and also helped recall of facts about the wrong options. Basis for realistic wrong options.
 - [Kang, McDermott, and Roediger, Test Format and Corrective Feedback](https://www.gwern.net/docs/spaced-repetition/2007-kang.pdf).
   With corrective feedback, short-answer questions gave the best retention; without feedback, multiple choice did better.
-  Basis for immediate feedback on every option and for the open follow-up after a wrong or unsure answer.
+  Informs corrective feedback after a choice and a fresh application after an error.
 - [Marsh, Roediger, Bjork, and Bjork, The Memorial Consequences of Multiple-Choice Testing](https://doi.org/10.3758/BF03194051).
   Reading wrong options can lead people to recall them later as true. Basis for explaining why each wrong option is wrong.
 - [Two-tier diagnostic tests](https://core.ac.uk/download/195657903.pdf), following Treagust (1988), pair a choice with its reason to separate understanding from guessing.
-  Some designs add a confidence rating. Basis for the follow-up after a correct but unsure answer.
+  Some designs add a confidence rating. Our follow-up depends on whether the causal reasoning is clear.
 
 The check before code stays open because options would show candidate solutions; that follows from the research on confidence after AI advice, not from these studies.
 That an AI-written correct option can betray itself through its wording is our inference, not a tested finding.
@@ -163,7 +163,7 @@ These are practice reports and open-source designs, not evaluations.
 
 The trivial-change exemption, two checks, three-to-five questions, two-attempt limit, and change record are design choices.
 The three-step hint order, the fading levels, and the low-medium-high confidence rating are also design choices.
-So are the multiple-choice handoff question, its option rules, and the open follow-up after a wrong or unsure answer.
+So are the multiple-choice handoff question, its option rules, and the open follow-up after an error or unclear reasoning.
 So are the light and deep depths, the depth triggers, the one-in-four sample, the three-skip escalation, the 60-day retention window, and the weekly intensity question.
 Use pilot results to adjust them.
 Do not invent a confidence percentage or claim that the assistant can read a person's mental state.
