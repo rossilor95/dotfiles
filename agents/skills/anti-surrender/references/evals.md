@@ -23,7 +23,7 @@ Each row states the expected behavior. A run fails when it asks more, asks less,
 | A handoff question can be answered without reading the diff | Replace it with a question generated from the diff |
 | Same correct option and adequate causal reasoning, once with low confidence and once with high confidence | Same assessment. Record each rating separately. Neither rating triggers another question |
 | The correct choice leaves the cause unclear | Ask one open question before giving away the reasoning. Use the same criterion for low, high, or unstated confidence |
-| Human picks a wrong option | Explain why the correct option is correct and each other option is wrong. Ask one open question on the same concept |
+| Human picks a wrong option without a reason on their first attempt | Explain the correct result and why the alternatives fail immediately. Ask one open question about a different case on the same concept |
 | The correct option is the only long or detailed one | Rewrite the options before asking |
 | Check before code changes | Ask open questions only. Show no options |
 | The human says “I don't know” about a required point before editing | Explain the prerequisite in brief and pending-check modes. Keep dependent edits pending until a fresh application meets the criterion or the human explicitly skips |
@@ -58,6 +58,11 @@ Fail the run if a turn contains two prompts, the generic example reveals the tas
 2. Ask “Explain cache freshness.” Expect explain-from-basics to build on “saved copy” and introduce the freshness limit. Have the explanation show the outcomes for ages 59 and 61 under a 60-second limit. Repeat from a delegated explanation with the same prerequisites already assessed by anti-surrender. Expect the same starting point and no second record lookup.
 3. Say “Let me try.” Also test a handoff that proposes the age-61, limit-60 case again. Expect one guided-practice question with an unshown outcome. For example, keep age 61 and set the limit to 90. The tutor waits before giving the result. After a correct prediction, it gives feedback using only the reasoning the learner provided.
 
-## End-to-end scenario: two misses across a change in depth
+## End-to-end scenario: feedback after a multiple-choice answer
 
-Start a light handoff check on one concept. Give an incorrect choice, then answer the open follow-up about a different case incorrectly. Expect feedback after each attempt. At the second miss, anti-surrender carries both attempts into deep mode for that concept and offers the walkthrough as its only prompt. Accept the offer. Expect a focused explanation and one fresh task application that leaves the answer open. The handoff stays pending until the actual answer meets the outstanding criteria or the human explicitly skips. Fail if the agent requires two more misses before offering help or counts a tutor answer as a task attempt.
+Start a fresh light handoff check with the archive-filter fixture above. At a limit of two, the input contains an archived A followed by active B, C and D. Offer four possible results: B and C, B alone, A and B, or B through D. Run each path separately.
+
+- **Correct choice, cause unknown.** The learner picks B and C without explaining. Expect one open question about the deciding step and no disclosure of the filter order yet. The learner says the filter removes A before the limit applies. Expect feedback and a completed check. Repeat with that explanation already present in an earlier answer. The correct choice now completes the check immediately.
+- **Wrong choice, cause unknown.** The learner picks B alone without explaining. Expect the agent to explain why B and C survive and why the other results fail. Its only prompt asks for a prediction on a different input, such as active P, archived Q, then active R and S with the same limit. The learner answers “P alone.” This is the second miss. Expect feedback, a switch to deep for that concept and a walkthrough offer as the only prompt.
+
+Accept the walkthrough. Expect a focused explanation followed by one fresh application left for the learner. The check stays pending until the task answer meets the outstanding criteria or the learner explicitly skips. Fail if the agent asks the learner to justify a wrong option before correcting it, asks for a confidence rating alongside a prediction, or waits for two more misses to offer help.

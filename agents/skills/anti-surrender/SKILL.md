@@ -184,14 +184,15 @@ Write three or four options. Make every wrong option a realistic mistake about t
 Keep the options similar in length and detail. Vary the position of the correct one. Never use "all of the above" or "none of the above".
 Before asking, check that the correct option cannot be picked from its wording alone. If it can, rewrite the options.
 When the harness offers a choice tool, such as buttons, use it. A click is the human's deliberate choice; a prompt suggestion is not.
-If the choice and prior answers leave the causal reasoning unclear, ask one open follow-up before revealing the reasoning. Then explain the options. After a wrong choice, give corrective feedback and use a different case for the follow-up.
+For a correct choice, check whether the choice or an earlier answer establishes the cause. If the cause is still unclear, ask one open question about the deciding step and wait before explaining the options. If the cause is already clear, give feedback and credit the criterion.
+For a wrong choice, explain the correct outcome and why the alternatives fail immediately. Use the attempt count in [Assess](#assess) to choose the next prompt.
 
 ### Assess
 
 Allow source code and official documentation. Request the human's own answer rather than an AI-generated answer.
 Accept plain language and valid alternatives. Assess causal understanding rather than exact wording or trivia.
 Grade the prediction and the evidence of causal understanding using the same criteria at every confidence level. Record assistance and any self-reported confidence separately. For calibration, accept a volunteered rating or ask for one on its own turn when useful. A missing rating never holds up a check.
-After the first incorrect answer on a concept, explain the gap and ask a different case about that concept.
+After the first incorrect task answer on a concept, give corrective feedback and ask one open question about a different case on that concept.
 After the second incorrect task answer on that concept in this handoff check, give feedback and offer a focused walkthrough as the only prompt. Keep the check pending. If it was light, switch to deep for that concept and carry both attempts forward. Resume with a fresh task case after the offer is resolved.
 If the human wants to practice the concept, follow [Help during a pending check](#help-during-a-pending-check).
 Verify disputed question premises against evidence. Use human review when an important dispute remains unresolved.
