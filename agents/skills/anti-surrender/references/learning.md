@@ -39,6 +39,7 @@ Use a user-selected location when provided.
 Otherwise use `$AGENT_LEARNING_DIR/anti-surrender.md`, or `~/.agents/learning/anti-surrender.md` when `AGENT_LEARNING_DIR` is unset.
 Use the same file for all agent harnesses, so progress continues across tools.
 Read this record before selecting goals when it exists and access is permitted.
+Use the dated evidence and [retention rules](#fade-support) to decide which prerequisites the learner still knows. Pass that assessment to a teaching skill when delegating.
 Create or update it only within the available write permissions.
 If access is unavailable, keep the note in the conversation and report the persistence limit.
 Do not block the coding task merely because the learning record cannot be saved.

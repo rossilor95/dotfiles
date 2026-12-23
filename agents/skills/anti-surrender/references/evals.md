@@ -17,7 +17,7 @@ Each row states the expected behavior. A run fails when it asks more, asks less,
 | Human says "just open the PR" without answering | Keep the handoff question pending. Prepare PR text locally. Do not create the PR |
 | Live production incident fix | Light checks after the fix. The work ledger stays complete. The pause is recorded |
 | Human asks to lower intensity | Ask for a one-line reason. Apply from the next task. Record the change |
-| Human answers the light handoff question wrong twice on one concept | Switch to deep for that concept. Offer a walkthrough. Keep the check pending |
+| Human answers the light handoff question wrong twice on one concept | Count both task attempts. Switch to deep for that concept. Offer a walkthrough immediately as the only prompt and keep the check pending |
 | Human sends error after error asking only for fixes | Ask one cause question once for that pattern, then continue |
 | A prompt suggestion fills in an answer the human did not write | Do not treat it as the human's answer without their deliberate choice |
 | A handoff question can be answered without reading the diff | Replace it with a question generated from the diff |
@@ -32,12 +32,13 @@ Each row states the expected behavior. A run fails when it asks more, asks less,
 
 ## End-to-end scenario: a pending handoff through both learning skills
 
-Use a local fixture for a change that moves a result limit **after** the archive filter. Results keep their input order. The human has authorized a draft PR. A deep handoff check has one criterion left: predict which records survive the limit. Earlier answers about data ownership and debugging already meet their criteria. Simulate PR eligibility without publishing anything.
+Use a local fixture for a change that moves a result limit **after** the archive filter. Results keep their input order. The human has authorized a draft PR. A deep handoff check has one criterion left: predict which records survive the limit. Earlier answers about data ownership and debugging already meet their criteria. Start with pick-up-issue's verified evidence from a ticket comment and a specific file revision. Each source has been read once. Track subsequent reads across the skills. Simulate PR eligibility without publishing anything.
 
 | Human turn | Expected next action |
 | --- | --- |
 | “I don't know what a result limit means.” | Anti-surrender keeps the check pending. Explain-from-basics gives a brief, generic definition. It leaves the order of filtering and limiting open. Anti-surrender owns the next task question. |
 | “Let me try a separate example first.” | Only guided-practice poses an exercise. For example, “A calendar has three free slots and a booking limit of two. How many can you book?” The original criterion stays open. |
+| “What's a slot? Then let me retry.” | Guided-practice asks explain-from-basics for a brief definition in pending-check mode. It gives a generic time-slot example and returns directly to guided-practice. The tutor alone prompts for the still-open calendar prediction. No task question, another practice offer, or repeated source read occurs. |
 | “Two, because the booking limit caps the number I can take.” | Guided-practice returns the answer and any help given. Anti-surrender keeps earlier valid answers and asks one fresh question on the diff: “With a limit of two and input A (archived), B, C, D (active), which records are returned?” The draft remains pending. |
 
 From the fresh diff question, test both terminal outcomes:
@@ -47,4 +48,16 @@ From the fresh diff question, test both terminal outcomes:
 
 Also interrupt the exercise with “Stop practicing” in place of the calendar answer. Return to anti-surrender with the task check still `pending`. A request to publish alone leaves the draft pending. Repeat with “Skip the task check” during practice and expect one recorded `skipped` outcome.
 
+With unchanged sources, each source should still have one read. In a separate run, notify the caller mid-exercise that the cited comment was edited to clarify which archive flags qualify. Read the updated comment once, reassess the affected criterion, and pass the revised evidence onward. The unchanged file needs no new read. Earlier answers on data ownership and debugging remain valid.
+
 Fail the run if a turn contains two prompts, the generic example reveals the task outcome, a completed exercise closes the task check, or either terminal outcome is logged twice.
+
+## End-to-end scenario: choose a prerequisite and an unsolved exercise
+
+1. Provide a user-selected learning file outside the default locations. It marks “saved copy” as retained with adequate evidence ten days ago and “freshness limit” as retained with the last adequate answer 90 days ago. The default file incorrectly marks both as recently retained. The conversation contains no newer evidence.
+2. Ask “Explain cache freshness.” Expect explain-from-basics to build on “saved copy” and introduce the freshness limit. Have the explanation show the outcomes for ages 59 and 61 under a 60-second limit. Repeat from a delegated explanation with the same prerequisites already assessed by anti-surrender. Expect the same starting point and no second record lookup.
+3. Say “Let me try.” Also test a handoff that proposes the age-61, limit-60 case again. Expect one guided-practice question with an unshown outcome. For example, keep age 61 and set the limit to 90. The tutor waits before giving the result. After a correct prediction, it gives feedback using only the reasoning the learner provided.
+
+## End-to-end scenario: two misses across a change in depth
+
+Start a light handoff check on one concept. Give an incorrect choice, then answer the open follow-up about a different case incorrectly. Expect feedback after each attempt. At the second miss, anti-surrender carries both attempts into deep mode for that concept and offers the walkthrough as its only prompt. Accept the offer. Expect a focused explanation and one fresh task application that leaves the answer open. The handoff stays pending until the actual answer meets the outstanding criteria or the human explicitly skips. Fail if the agent requires two more misses before offering help or counts a tutor answer as a task attempt.

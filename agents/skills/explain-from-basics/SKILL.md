@@ -9,7 +9,7 @@ Give the reader enough understanding to reason through one example on their own.
 
 ## Choose a starting point
 
-Start with what the reader has shown they know. If a learning record exists, read `$AGENT_LEARNING_DIR/anti-surrender.md` or, when the variable is unset, `~/.agents/learning/anti-surrender.md`. Build on concepts marked as retained. Assume a newcomer’s background for other domain concepts unless the conversation establishes otherwise.
+Start with what the reader has demonstrated. Reuse the caller's verified prerequisites and source evidence. When consulting the learning record yourself, follow the [personal record and retention rules](../anti-surrender/references/learning.md#personal-record). If the record or guide is unavailable, use the conversation. Introduce other domain concepts from a newcomer's starting point.
 
 Choose the concept that unlocks the rest. If the request covers several independent concepts, teach the first one and name the others for later.
 
@@ -25,10 +25,9 @@ Aim for one screen and at most one table on the first pass. Use at most one anal
 
 ## Coordinate with the learning skills
 
-- **Pending-check mode.** When an anti-surrender check is pending or about to start, give only the prerequisites the reader needs to understand its questions. Inspect examples and pseudocode for answers, including predicted outcomes, failure cases, proposed fixes, and the branch an input takes. Omit any revealing detail or coordinate a different question with anti-surrender first.
-- **Brief mode.** When anti-surrender or guided-practice requests missing context, explain one concept in at most five sentences with one example. For a level-two hint, choose a generic case outside the code under change. Return to the caller for its next question. If a check is pending, apply both modes.
-- **Handoff.** In a standalone explanation, end with the open decision or next step if one exists. Make at most one offer. For an active task, offer an anti-surrender check. For further study, offer guided-practice and pass along the terms introduced once the reader accepts. Otherwise, offer a code map when relevant. Leave checks and learning records to the calling skill.
-- **When the reader asks for practice.** In a standalone explanation, finish the worked example and pass guided-practice the terms, solved steps, and a nearby variant with the final reasoning step identified as a candidate to leave open. During an anti-surrender check, return the practice request and the context already explained to anti-surrender so it can hand off the exercise. The tutor chooses and runs the exercise.
+- **Pending-check mode.** When an anti-surrender check is pending or about to start, give only the prerequisites the reader needs to understand its questions. Inspect examples and pseudocode for answers, including predicted outcomes, failure cases, proposed fixes, and the branch an input takes. Omit any revealing detail or coordinate a different question with the owner of the affected question first.
+- **Brief mode.** Explain one missing concept in at most five sentences with one example. For a level-two hint, choose a generic case outside the code under change. Apply pending-check mode when relevant. Return the explanation and any request to practice to the immediate caller. During an exercise, this is guided-practice. During a task check outside an exercise, it is anti-surrender. Only that skill issues the next prompt.
+- **Standalone handoff.** End with an open decision or next step when one exists. Make at most one offer. For an active task, offer an anti-surrender check. For further study, offer guided-practice. Otherwise, offer a code map when relevant. When the reader asks for or accepts practice, finish the worked example. Give the tutor the terms, the cases and outcomes already shown, and a nearby variant with one reasoning step left open. The tutor selects and runs the exercise. Leave checks and learning records to their owners.
 
 ## Sources
 
