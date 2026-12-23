@@ -36,16 +36,16 @@ Ask when the issue, repository, or required scope is unclear.
 Read the repository instructions. Confirm the repository through its remote URL, not its folder name.
 Use the issue and user context to establish intent before writing a PR description.
 
-Check for an existing branch, worktree, or PR for this issue. Resume suitable work instead of creating duplicates.
+Check for an existing branch, worktree, or PR for this issue. If resuming an existing PR without its URL, use [create-pr's all-state lookup](../create-pr/SKILL.md#3-establish-what-the-user-wants-to-publish) before changing tracker state. Resume the matching work.
 If the issue is closed or its identified PR is closed or merged, confirm that further work is needed before changing state.
 
-Resolve the PR destination once. For an existing PR, read its URL, base repository and branch, and head repository and branch. For new work, use the requested base or the implementation repository's default, and choose a separate issue branch. Carry both repository/branch pairs through implementation, diff review, and PR creation, including when the head is on a fork. If a requested destination conflicts with an existing PR, resolve the conflict before changing its target.
+For an existing PR, record its URL and both repository/branch pairs. For new work, use the requested base or the implementation repository's default and choose a separate issue branch. Pass the intended pairs to create-pr, including a fork head when applicable. It verifies the final push destination after the work is isolated.
 
 ### Resume from the first missing result
 
 On retry, inspect the current branch and diff, the matching PR, and the issue's assignee, workflow status, and comments. Compare these with the last verified result and the work still requested. Enter the workflow at the first missing result. If only tracker updates remain, go straight to section 5. Preserve later workflow stages and existing review work.
 
-After a write times out, reconcile that specific operation. Read the assignment or status, look up the PR by its verified head and base, or search the issue's comments for the canonical PR URL, including later pages. Reuse an equivalent result. Retry an authorized write only after a successful read establishes that it is still missing. If the read fails or the result remains uncertain, report the unresolved step and hold its dependent writes.
+After a write times out, reconcile that specific operation. Read the assignment or status, use [create-pr's recovery procedure](../create-pr/SKILL.md#5-create-or-update-pr) for a PR create, or search the issue's comments for the canonical PR URL, including later pages. Reuse an equivalent result. Retry an authorized write only after a successful read establishes that it is still missing. If the read fails or the result remains uncertain, report the unresolved step and hold its dependent writes.
 
 ### Check understanding before code changes
 
@@ -101,7 +101,7 @@ When these rules require an agent co-author trailer, add the specified trailer o
 Preserve existing trailers. Put one blank line before the trailer block.
 Leave human commits and existing history unchanged. Verify the final commit message before pushing.
 
-Give [create-pr](../create-pr/SKILL.md) the confirmed intent and canonical issue URL, both repository/branch pairs, and any existing PR URL. Include validation results and blockers, the authorized draft or ready state, and the understanding-check outcome or trivial exemption. Identify the revisions and any working-tree changes that the check covered. Use create-pr's issue-link rule for any new commit that cites this ticket. It owns PR publication, scoped body edits, and verification.
+Give [create-pr](../create-pr/SKILL.md) the confirmed intent, canonical issue URL, intended repository/branch pairs, and any prior PR result. Distinguish a new publication from resuming an existing or uncertain one. Include validation results and blockers, any explicit draft or ready preference or project rule, and the understanding-check outcome or trivial exemption. Identify the revisions and working-tree changes the check covered. Use create-pr's defaults for a new PR and its issue-link rule for new commits. It owns PR publication, scoped body edits, and verification.
 
 For Jira, supply only the selected ticket as the agent's issue citation. For a subtask, supply the subtask URL. Leave reviewer links to other tickets or epics in place. If a known bot appends a duplicate Jira footer, have create-pr remove only that footer with one scoped edit and verify the result. Preserve any footer of uncertain origin. Report a recurring footer without another removal.
 
@@ -117,7 +117,7 @@ If an equivalent PR comment already exists, reuse it or update your own comment 
 If there are no comments, this becomes the first comment. Preserve existing comments.
 Verify that the saved comment links to the correct PR.
 
-Refresh the verified PR result immediately before a review transition and use the validation for that revision. Follow the project's documented convention for drafts, including any distinction between drafts open for early review and drafts blocked on validation. Without a convention, keep a draft's current tracker status and record the draft state and blocker, if any, in the linking comment. When the PR becomes ready, resume here, reuse the link, and apply the review transition once.
+Refresh the verified PR result immediately before a review transition. Apply the project's review policy to the observed integration and current check results. If a result required for this transition is pending, failed, or unknown, record the blocker and keep the current tracker status. Follow documented conventions for drafts open for early review. Without a convention, keep a draft's current tracker status and record its state and any blocker in the linking comment. When the PR qualifies, resume here, reuse the link, and apply the review transition once.
 
 ### Jira
 
