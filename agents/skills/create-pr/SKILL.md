@@ -215,3 +215,4 @@ Walk-through material for the patterns above. Each is a single idea; read whiche
 - [examples/good-pr-description-bugfix.md](examples/good-pr-description-bugfix.md) — canonical "failure modes" template (Core Rule 2), derived from a merged PR.
 - [examples/diff-narration-antipatterns.md](examples/diff-narration-antipatterns.md) — five ❌/✅ rewrite pairs, grown from the inline examples in Core Rule 2.
 - [examples/issue-search-workflow.md](examples/issue-search-workflow.md) — worked transcript of step 4.55's lookup → verify → confirm flow.
+- [End-to-end PR scenarios](examples/pr-lifecycle-scenarios.md) cover standalone creation and a draft handed off by pick-up-issue.
