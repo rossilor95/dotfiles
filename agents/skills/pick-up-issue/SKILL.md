@@ -7,7 +7,7 @@ description: "Pick up a Jira or GitHub issue: read it, check human understanding
 
 Complete this sequence for the issue the user selects:
 read it, check understanding, assign it, start work, implement, open a PR, and comment with its URL.
-Then update the tracker for review. Use In Review for Jira and an existing review status for GitHub Projects.
+Then apply the project's review convention to the PR's actual state.
 Delegate task understanding checks to `anti-surrender`.
 
 ## Scope and access
@@ -129,15 +129,17 @@ If an equivalent PR comment already exists, reuse it or update your own comment 
 If there are no comments, this becomes the first comment. Preserve existing comments.
 Verify that the saved comment links to the correct PR.
 
+Read the live draft state and validation result before deciding on a transition. Follow the project's documented convention for drafts, including any distinction between drafts open for early review and drafts blocked on validation. Without a convention, keep a draft's current tracker status and record the draft state and blocker, if any, in the linking comment. When the PR becomes ready, resume here, reuse the link, and apply the review transition once.
+
 ### Jira
 
-Move the issue to In Review only after the PR exists and its comment is saved.
+When the PR qualifies for review and its linking comment is verified, move the issue to In Review or the project's equivalent if it has not already reached that stage.
 Discover the transition instead of using a stored status ID. Verify the resulting status and assignee.
 
 ### GitHub
 
 Keep the issue open; a PR awaiting review does not mean the issue is complete.
-After the PR comment is saved, use an existing In Review Project option when the workflow has one.
+When the PR qualifies for review and its linking comment is verified, use an existing In Review Project option if the item has not already reached that stage.
 Apply the same Project selection rules used when starting work. Verify the saved value.
 If no review option exists, leave the Project status unchanged and report that no review status applies.
 Report access failures without inventing a successful transition. Preserve the completed PR and comment.
