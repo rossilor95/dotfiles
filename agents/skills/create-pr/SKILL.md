@@ -55,9 +55,11 @@ For PRs that only update dependency versions, use this description rule instead 
 
    When a template is present and asks for any of these, **fill them** — the template wins.
 
-7. **Link the confirmed issue.** Use its canonical URL once in the PR body, in the template's issue section when present. Use a neutral reference in any new commit that mentions it. Use a closing keyword only for a specific GitHub issue the user has asked to close on merge. For a cross-repository issue, retain the host, owner, and repository in the reference.
+7. **Link the confirmed issue.** Cite its canonical URL once, in the template's issue section when present. Reuse an existing citation. This rule governs references you add. Preserve links in reviewer notes and completed checklist items. Use a neutral reference such as `Refs: <issue URL>` in the PR and in any new commit that mentions the issue. Use a closing keyword only for a specific GitHub issue the user has asked to close on merge. For a cross-repository issue, retain the host, owner, and repository in the reference.
 
 ### Workflow
+
+Use an available GitHub connector or `gh` that supports the operation and its verification. If neither supports the operation, use authorized browser access when it provides the required evidence. The `gh` commands below are examples.
 
 #### 1. Establish the entry point
 
@@ -72,14 +74,14 @@ Prepare text locally when that is all the user requests. For an applicable nontr
 
 Use the base and head repository/branch pairs supplied by the calling workflow. The base receives the change and the head contains it. For standalone requests, identify the head from the working branch and its push destination. For a new PR, use the base requested by the user or configured for this branch, falling back to the target repository's default. A feature branch tracking its own remote copy tells you where its commits are published.
 
-Read an existing PR by its URL when known. Otherwise, list open PRs in the target repository for the head branch and match the head repository as well. Inspect the live base before editing. Preserve the existing destination unless the user requests retargeting. Resolve conflicting destinations or ambiguous matches before writing. A failed lookup leaves the PR's existence unknown.
+Read an existing PR by its URL when known. Otherwise, list open PRs in the target repository for the head branch and match the head repository as well. Inspect the live state and base before editing. If the identified PR is closed or merged, report its state and confirm any further work before writing. Preserve the existing destination unless the user requests retargeting. Resolve conflicting destinations or ambiguous matches before writing. A failed lookup leaves the PR's existence unknown.
 
 #### 4. Isolate the intended change before committing
 
 1. Inspect the branch, push destination, `git status --short --branch --untracked-files=all`, `git diff --cached`, and `git diff`. Inspect the relevant untracked files and any existing commits since the fetched base. A branch diff alone omits local changes.
 2. If the current branch is the base in the same repository, create a topic branch before making any commit. Preserve the user's files and index. When the current history or staging area mixes unrelated work, use a separate worktree from the verified base and transfer only the intended commits, paths, or hunks. Ask about ambiguous changes only when the evidence cannot establish their scope.
 3. Stage the scoped changes explicitly and inspect the staged patch before committing. Keep unrelated changes, including staged personal files, in their original state. Follow repository rules for commit and PR titles and attribution. If the branch already contains the intended commits, use them directly.
-4. Review the actual publishable range with `git diff <fetched-base-ref>...HEAD` and inspect the commits it contains. Publish only once that range matches the authorized scope and the applicable understanding check covers it.
+4. Record the fetched base and final head commit IDs. Review the commits and effective PR diff with `git diff <base-oid>...<head-oid>`. Publish only when the committed range matches the authorized scope and the applicable understanding check covers that diff, including any changes that were uncommitted during the check. Keep both commit IDs for verification.
 
 #### 4.55. Find related issues (GitHub/Jira)
 
@@ -162,11 +164,9 @@ ls .github/PULL_REQUEST_TEMPLATE/*.md 2>/dev/null
 
 #### 5. Create or update PR
 
-Use `gh` CLI for all PR operations:
+Before writing, recheck the PR identified in step 3. Push authorized commits to the verified head if needed and reuse a matching open PR. After a create timeout, search by both repositories and branches, including closed and merged PRs. Retry only after a successful read establishes that the PR was not created. Update the description only when needed.
 
-Push authorized commits to the verified head if needed. Recheck the PR identified in step 3. Reuse an existing PR whose head and base match. After a create timeout, look it up again by both repositories and branches before retrying. Update its description only when needed.
-
-**New PR.** Use the verified destination and write the reviewer-facing description to a body file. For an authorized draft, create it as a draft on the first write:
+**New PR.** Use the verified destination. Create an authorized draft as a draft on the first write. For example, with `gh` pass the reviewer-facing description in a body file.
 
 ```bash
 gh pr create --repo "<base-repository>" --base "<base-branch>" --head "<head-selector>" --title "<title>" --body-file "<body-file>" --draft
@@ -174,15 +174,21 @@ gh pr create --repo "<base-repository>" --base "<base-branch>" --head "<head-sel
 
 For a ready PR, omit `--draft`. Include any material validation blocker in the body, even for a dependency bump. Preserve an existing PR's draft state unless the user authorized a transition.
 
-**Existing PR.** Read the live body by its verified URL. Start with that text and change only the passages affected by this request. Preserve reviewer notes, completed checklist items, links, and other human edits. If intent or ownership of an edit is unclear, leave it in place and clarify the conflict. Skip the edit if the result is identical. Immediately before saving, reread the body. If it changed, reapply the scoped edit to the latest text. Use `gh pr edit "<verified-pr-url>" --body-file "<merged-body-file>"` for the resulting update. After an uncertain response, read back the current state before retrying.
+**Existing PR.** Read the live body by its verified URL. Start with that text and change only the passages affected by this request. Preserve reviewer notes, completed checklist items, links, and other human edits. If intent or ownership of an edit is unclear, leave it in place and clarify the conflict. Skip the edit if the result is identical. Immediately before saving, reread the body. If it changed, reapply the scoped edit to the latest text. With `gh`, use `gh pr edit "<verified-pr-url>" --body-file "<merged-body-file>"`. After an uncertain response, read back the current state before retrying.
 
-**Return the observed result.** After a create, edit, or no-op, read the PR by URL and verify the actual head and base repositories and branches, draft status, title, and requested body changes. For example:
+#### Verify the published PR
+
+After a create, edit, or no-op, read the PR by its URL. Use this step alone to refresh a result for the tracker. Verify the base and head repositories and branches, both commit IDs, open/closed/merged state, draft status, title, and requested body changes. The PR URL identifies the base repository. For example:
 
 ```bash
-gh pr view "<verified-pr-url>" --json url,baseRefName,headRepositoryOwner,headRepository,headRefName,isDraft,title,body
+gh pr view "<verified-pr-url>" --json url,state,baseRefName,baseRefOid,headRepositoryOwner,headRepository,headRefName,headRefOid,isDraft,title,body
 ```
 
-Identify the base repository from the verified PR URL. Return the URL, branch pair, observed draft state, and any blocker to the user or caller. If verification fails or the state differs, report the discrepancy before downstream tracker updates.
+If the PR is closed or merged, the destination differs, or any required field cannot be verified, report the observed result and hold dependent tracker writes. After publication or an edit, also hold those writes if the requested draft state, title, or body change did not take effect. Preserve unrelated reviewer additions. On a tracker-only refresh, use the current draft state for the caller's transition decision. A reviewer may have marked a previously verified draft ready.
+
+If either commit ID differs from the reviewed range, compare the effective PR diff at the observed revisions with the reviewed diff. Preserve concurrent commits. If the range includes work outside the authorized scope, hold tracker writes until the user resolves the scope or the intended range is restored. For an equivalent diff, record the new revisions, retain the understanding check, and verify which validation results still apply. For a material change within scope, return affected points to anti-surrender and repeat affected validation or record its blocker. Resume dependent writes only after the new range is verified.
+
+Return the URL, both repository/branch pairs and observed commit IDs, PR state, draft status, and validation results or blockers.
 
 **Avoid accidental issue links:** On GitHub, `#` followed by a number (e.g., `#1`, `#42`) automatically creates a hyperlink to the issue/PR with that number. Only use `#NUMBER` when intentionally linking to an issue or PR. Never use it in prose like "the #1 cause" or "#3 priority" — rephrase instead (e.g., "the top cause", "third priority"). If a literal `#` before a number is unavoidable, escape it with a backslash (`\#1`).
 

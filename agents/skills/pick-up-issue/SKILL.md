@@ -29,6 +29,7 @@ The issue repository can differ from the implementation repository; verify both 
 
 Read the issue, acceptance checks, comments, assignee, status, and linked PRs.
 For GitHub, also inspect linked Projects and relevant existing status fields when accessible.
+Pass the evidence forward with its source, such as the issue URL, comment link, or file and revision. Reuse earlier reads in the same task and fetch missing or changed material. Read live tracker and PR state when a write depends on it.
 Resolve an implied issue from recent context only when there is one clear match.
 Ask when the issue, repository, or required scope is unclear.
 
@@ -36,13 +37,13 @@ Read the repository instructions. Confirm the repository through its remote URL,
 Use the issue and user context to establish intent before writing a PR description.
 
 Check for an existing branch, worktree, or PR for this issue. Resume suitable work instead of creating duplicates.
-If the issue is closed or its PR is merged, confirm that further work is needed before changing state.
+If the issue is closed or its identified PR is closed or merged, confirm that further work is needed before changing state.
 
 Resolve the PR destination once. For an existing PR, read its URL, base repository and branch, and head repository and branch. For new work, use the requested base or the implementation repository's default, and choose a separate issue branch. Carry both repository/branch pairs through implementation, diff review, and PR creation, including when the head is on a fork. If a requested destination conflicts with an existing PR, resolve the conflict before changing its target.
 
 ### Resume from the first missing result
 
-On retry, read the current branch and diff, the matching PR and its draft state, and the issue's assignee, workflow status, and comments. Compare these with the last verified result and the work still requested. Enter the workflow at the first missing result. If only tracker updates remain, go straight to section 5. Preserve later workflow stages and existing review work.
+On retry, inspect the current branch and diff, the matching PR, and the issue's assignee, workflow status, and comments. Compare these with the last verified result and the work still requested. Enter the workflow at the first missing result. If only tracker updates remain, go straight to section 5. Preserve later workflow stages and existing review work.
 
 After a write times out, reconcile that specific operation. Read the assignment or status, look up the PR by its verified head and base, or search the issue's comments for the canonical PR URL, including later pages. Reuse an equivalent result. Retry an authorized write only after a successful read establishes that it is still missing. If the read fails or the result remains uncertain, report the unresolved step and hold its dependent writes.
 
@@ -92,36 +93,23 @@ If implementation cannot continue, report the blocker and completed work. Do not
 
 ## 4. Commit and open the PR
 
-For nontrivial work, give anti-surrender the finished diff, verification results, and prior answers. Follow its handoff decision before creating any PR.
-Use the recorded outcome for the current diff. `pending` holds PR creation. `complete` or an explicit, recorded `skipped` permits an already authorized PR, including a draft. Report a skip as a skip.
+For nontrivial work, give anti-surrender the finished diff, verification results, and prior answers. Pass its recorded handoff decision to create-pr. A pending check holds publication, including drafts.
 Local tests, local commits, and PR text preparation may continue within existing authorization.
-Before creating the PR, confirm that the current diff still matches the checked result.
-Return material changes to anti-surrender for reassessment.
 
 Before every commit, check the attribution rules from the repository, the user, and the agent harness.
 When these rules require an agent co-author trailer, add the specified trailer once to every agent-created commit.
 Preserve existing trailers. Put one blank line before the trailer block.
 Leave human commits and existing history unchanged. Verify the final commit message before pushing.
 
-Give [create-pr](../create-pr/SKILL.md) the confirmed intent and canonical issue URL, verified head and base repository/branch pairs, and existing PR URL if known. Include validation results and blockers, the requested or authorized draft state, and anti-surrender's outcome (or trivial exemption) with the revision and any working-tree changes it covered. Follow the repository's PR template.
-Explain the issue's intent and material review decisions. Include an accurate check summary.
-Use the selected issue as the confirmed reference; avoid asking the user to confirm it again.
-For Jira, include exactly one Jira link in the description: this issue's link.
-For a subtask, use the subtask link. Omit parent, epic, and other Jira links and keys.
-For GitHub, include the selected issue's canonical URL once in the description.
-Use a plain reference such as `Refs: <issue URL>` by default.
-Use closing keywords or a link that closes the issue on merge only when that behavior is requested.
-Apply the same linking rule to new commit messages.
+Give [create-pr](../create-pr/SKILL.md) the confirmed intent and canonical issue URL, both repository/branch pairs, and any existing PR URL. Include validation results and blockers, the authorized draft or ready state, and the understanding-check outcome or trivial exemption. Identify the revisions and any working-tree changes that the check covered. Use create-pr's issue-link rule for any new commit that cites this ticket. It owns PR publication, scoped body edits, and verification.
 
-Use create-pr's verified result for the next tracker step. If publication is still pending or verification failed, keep dependent tracker writes pending. When publishing directly, follow the same rules for draft state, live body edits, and read-back.
-If required validation is blocked, apply the same check outcomes before creating an authorized draft PR.
-State what remains unverified. A draft is not proof that the issue's acceptance checks passed.
-Attach the PR to the current chat when the app supports PR attachments.
-Verify the PR URL, base, title, description, and draft state after creation.
-For Jira, check for an automatic duplicate Jira footer. Remove it once if needed.
-Report repeated bot changes instead of retrying indefinitely.
+For Jira, supply only the selected ticket as the agent's issue citation. For a subtask, supply the subtask URL. Leave reviewer links to other tickets or epics in place. If a known bot appends a duplicate Jira footer, have create-pr remove only that footer with one scoped edit and verify the result. Preserve any footer of uncertain origin. Report a recurring footer without another removal.
+
+Attach the verified PR to the current chat when the app supports PR attachments.
 
 ## 5. Comment and prepare review
+
+Use the [verified PR result](../create-pr/SKILL.md#verify-the-published-pr) for tracker writes. On resume, run that read-only verification against the reviewed revisions. Hold dependent writes when publication is pending, the PR is closed or merged, or its revision or state cannot be verified.
 
 On the selected issue, look for an equivalent comment containing the verified PR URL. If one is missing, start the new comment with that URL.
 Add a short result, draft state, and any pending checks.
@@ -129,7 +117,7 @@ If an equivalent PR comment already exists, reuse it or update your own comment 
 If there are no comments, this becomes the first comment. Preserve existing comments.
 Verify that the saved comment links to the correct PR.
 
-Read the live draft state and validation result before deciding on a transition. Follow the project's documented convention for drafts, including any distinction between drafts open for early review and drafts blocked on validation. Without a convention, keep a draft's current tracker status and record the draft state and blocker, if any, in the linking comment. When the PR becomes ready, resume here, reuse the link, and apply the review transition once.
+Refresh the verified PR result immediately before a review transition and use the validation for that revision. Follow the project's documented convention for drafts, including any distinction between drafts open for early review and drafts blocked on validation. Without a convention, keep a draft's current tracker status and record the draft state and blocker, if any, in the linking comment. When the PR becomes ready, resume here, reuse the link, and apply the review transition once.
 
 ### Jira
 
