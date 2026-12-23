@@ -1,0 +1,4 @@
+interface:
+  display_name: "Guided Practice"
+  short_description: "Work through an exercise or resume a course"
+  default_prompt: "Use $guided-practice to give me one exercise on this topic."

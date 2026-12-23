@@ -105,7 +105,7 @@ If a focused hint leaves a conceptual gap during either check, offer brief Socra
 If the human opts in, ask one question about a new case.
 If needed, give one focused hint and ask one follow-up question.
 
-Use `socratic-tutor` only when the human explicitly asks for structured tutoring or mastery practice and the skill is available.
+Use `guided-practice` when the human explicitly asks for a practice exercise or structured tutoring and the skill is available.
 Give the tutor the concept and the human's earlier answers as context.
 
 After brief practice or when the human returns from tutoring, resume the pending check with a fresh question about the actual change.
