@@ -40,6 +40,12 @@ If the issue is closed or its PR is merged, confirm that further work is needed 
 
 Resolve the PR destination once. For an existing PR, read its URL, base repository and branch, and head repository and branch. For new work, use the requested base or the implementation repository's default, and choose a separate issue branch. Carry both repository/branch pairs through implementation, diff review, and PR creation, including when the head is on a fork. If a requested destination conflicts with an existing PR, resolve the conflict before changing its target.
 
+### Resume from the first missing result
+
+On retry, read the current branch and diff, the matching PR and its draft state, and the issue's assignee, workflow status, and comments. Compare these with the last verified result and the work still requested. Enter the workflow at the first missing result. If only tracker updates remain, go straight to section 5. Preserve later workflow stages and existing review work.
+
+After a write times out, reconcile that specific operation. Read the assignment or status, look up the PR by its verified head and base, or search the issue's comments for the canonical PR URL, including later pages. Reuse an equivalent result. Retry an authorized write only after a successful read establishes that it is still missing. If the read fails or the result remains uncertain, report the unresolved step and hold its dependent writes.
+
 ### Check understanding before code changes
 
 Give [anti-surrender](../anti-surrender/SKILL.md) the acceptance criteria, constraints, relevant code, prior check state, and any urgency. It owns classification, questions, learning handoffs, and the decision about which actions can proceed. Follow its trivial-change exemption or incident deferral when applicable. During a live incident, a deferred check can permit the fix while the check remains outstanding.
@@ -57,7 +63,7 @@ Verify assignment after the change. Skip assignment when it is already correct.
 
 ### Jira
 
-Discover the workflow transitions and move the issue to In Progress.
+When beginning implementation, discover the workflow transitions and move the issue to In Progress if it is still in a pre-work state.
 Use the project's equivalent status when its meaning is clear; otherwise ask.
 Verify the resulting status. Skip a transition already complete.
 
@@ -65,7 +71,7 @@ Verify the resulting status. Skip a transition already complete.
 
 Keep the issue open while work proceeds.
 Use the existing Project Status field when the issue belongs to a known workflow.
-Select an existing In Progress option or a clearly equivalent option. Verify the saved value.
+When beginning implementation from a pre-work state, select an existing In Progress option or a clearly equivalent option. Verify the saved value.
 When several Projects apply, use the one established by repository rules or user context.
 Ask only when the choice changes a required workflow action and remains unclear.
 If no Project or suitable option exists, continue with assignment and the open issue.
@@ -117,7 +123,7 @@ Report repeated bot changes instead of retrying indefinitely.
 
 ## 5. Comment and prepare review
 
-Start the comment on the selected issue with the verified PR URL.
+On the selected issue, look for an equivalent comment containing the verified PR URL. If one is missing, start the new comment with that URL.
 Add a short result, draft state, and any pending checks.
 If an equivalent PR comment already exists, reuse it or update your own comment when needed.
 If there are no comments, this becomes the first comment. Preserve existing comments.
@@ -142,5 +148,5 @@ Disclose any draft state and validation blocker in the comment and final respons
 
 Return the issue link, tracker, assignee, and PR link. State whether the PR is a draft.
 Report Jira status, or GitHub issue state and any Project status changed. Include check limits.
-If a step failed, name it and stop dependent steps. On retry, read current state before repeating any write.
+If a step failed, name it and stop dependent steps. Use [the timeout recovery scenario](references/timeout-recovery.md) to check the resume behavior.
 For a pending understanding check, return the remaining question and completed work; keep PR creation and the tracker review update pending.
