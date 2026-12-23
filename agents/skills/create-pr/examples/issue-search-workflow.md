@@ -97,7 +97,7 @@ Present the candidates with specifics so the user can validate:
 >
 > Reference both in the PR? (y/n)
 
-User confirms. Both go into the PR body as `Fixes #11924` / `Fixes #11925`.
+For a request to reference both, include each canonical issue URL once. Closing either issue on merge requires a separate instruction to close it.
 
 ## Step 7 — Commit trailer
 
@@ -108,8 +108,8 @@ du: propagate errors from --exclude-from instead of panicking
 
 (...body...)
 
-Closes #11924
-Closes #11925
+Refs: https://github.com/uutils/coreutils/issues/11924
+Refs: https://github.com/uutils/coreutils/issues/11925
 ```
 
 ## What to notice
@@ -117,7 +117,7 @@ Closes #11925
 - **We searched four places before finding anything.** Conversation, branch, commits — all empty. Don't give up after one empty search; issues live where they live.
 - **The second search was more productive than the first.** Initial keywords (`du exclude-from panic`) missed the report because the reporter didn't use the word "exclude-from". Reformulating with function names (`file_as_vec`) and general symptom (`panic expect`) worked.
 - **Verification is not optional.** Both issues pointed to specific `file:line` locations that could be cross-referenced against the diff. If they hadn't — or if they had but the lines didn't match — the right move is to ask the user, not guess.
-- **One PR closing two issues is fine** when they share a root cause. Both get `Fixes #NNN` at the top of the body; both auto-close on merge.
+- **Confirm the relationship for each issue.** A second related report can warrant a link even when the work covers only part of its scope.
 
 ## Anti-example
 

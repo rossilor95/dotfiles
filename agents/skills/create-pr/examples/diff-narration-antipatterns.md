@@ -60,7 +60,7 @@ States what users will experience (gradual rollout) and how to reverse it (flag 
 
 Describes the new struct field. The diff shows the field and default.
 
-✅ **"Support for per-request timeouts. Closes #4421, where a slow downstream was blocking the whole pool."**
+✅ **"Support for per-request timeouts. A slow downstream was blocking the whole pool."**
 
 States the capability being added and the motivating failure. A reviewer now knows what acceptance looks like.
 

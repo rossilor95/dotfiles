@@ -21,7 +21,7 @@ For PRs that only update dependency versions, use this description rule instead 
 
 ### Core Rules
 
-1. **NEVER fabricate intent.** Most users say "do X" without explaining why. When intent is missing (which is usually the case), ASK before creating the PR.
+1. **NEVER fabricate intent.** Establish the problem and expected outcome from the request, conversation, issue, or confirmed handoff. Ask a focused question only if the remaining uncertainty changes the PR.
 
 2. **NEVER narrate code changes.** Don't explain what the code does in human language. The diff shows the implementation.
 
@@ -55,27 +55,18 @@ For PRs that only update dependency versions, use this description rule instead 
 
    When a template is present and asks for any of these, **fill them** — the template wins.
 
-7. **Always look for a related issue (GitHub or Jira) and link it if found.** PRs without an issue link are harder to triage, orphan release notes, and leave `git blame` readers with no "why." Before writing the description, search for candidate issues (see workflow step 4.55), surface matches to the user, and include the reference only after they confirm. **Never invent or guess an issue number** — a fabricated `Fixes #NNN` auto-closes an unrelated ticket on merge.
+7. **Link the confirmed issue.** Use its canonical URL once in the PR body, in the template's issue section when present. Use a neutral reference in any new commit that mentions it. Use a closing keyword only for a specific GitHub issue the user has asked to close on merge. For a cross-repository issue, retain the host, owner, and repository in the reference.
 
 ### Workflow
 
-#### 1. Look for intent in session history
+#### 1. Establish the entry point
 
-Did the user explicitly state:
-- What problem they're solving?
-- Why they need this change?
+- **Standalone.** Read the user's request, repository instructions, current branch and changes, conversation, and any supplied ticket. Use the issue lookup below when the ticket is unknown. Use the available evidence to establish the symptom or goal. Ask one focused question only when there is a material ambiguity. A known ticketless change can proceed without an invented reference.
+- **From pick-up-issue.** Consume the supplied intent, canonical issue URL, verified head and base, existing PR URL, validation results and blockers, desired draft state, and understanding-check outcome for the reviewed diff. Reuse these facts. Return the verified PR to the caller, which owns tracker comments and transitions.
 
-**"Do X" is not intent.** "Add button to page" describes WHAT, not WHY.
+#### 2. Respect the current authorization
 
-#### 2. Ask for intent (usually needed)
-
-Most sessions won't have intent. Ask:
-
-```
-Before creating this PR, I need to understand the intent behind this change.
-
-What problem does this solve, and why is this change needed?
-```
+Prepare text locally when that is all the user requests. For an applicable nontrivial handoff check, use [anti-surrender](../anti-surrender/SKILL.md) as the single owner. Reuse a recorded `complete` or explicit `skipped` for the same diff. A pending check holds publication, including drafts. If the check is due or the diff changes materially, return it to anti-surrender. Keep one question per turn. Follow its exemption for trivial work.
 
 #### 3. Identify the PR and its destination
 
@@ -111,7 +102,7 @@ These may be leftover changes from a previous session. Should I:
 
 #### 4.55. Find related issues (GitHub/Jira)
 
-Every PR should reference the issue it addresses. Search *before* writing the description so the references can be woven into the prose, not tacked on as an afterthought.
+Start here only when the issue is unknown. Reuse a ticket supplied by the user or caller directly. Verify its identity and relation to the change, including the repository when issue numbers overlap.
 
 **Where to look, in order:**
 
@@ -129,24 +120,14 @@ Every PR should reference the issue it addresses. Search *before* writing the de
 
 4. **GitHub issue search** — derive keywords from the diff (changed function names, user-visible symptom) and search open+closed issues:
    ```bash
-   gh issue list --state all --search "<keywords>" --limit 10 \
+   gh issue list --repo "<issue-repository>" --state all --search "<keywords>" --limit 10 \
      --json number,title,state,url
    ```
    Prefer multiple short targeted searches over one broad one. If the first search returns nothing, try different keywords (function name, error message text, affected CLI flag) before giving up.
 
 5. **Jira** — if the repo or its agent instructions (`AGENTS.md`, `CLAUDE.md`, or similar) reference a Jira project key (e.g. `PROJ-`, `ABC-`), and a Jira tool, skill, or MCP server is available, search there. Otherwise ask the user directly.
 
-**What to do with the result:**
-
-- **1 clear match** — surface it to the user with a one-line confirmation: *"I found issue #11924 ('du -X with a nonexistent file panics') — it matches the panic trace in this diff (line 759:37). Reference it in the PR? (y/n)"*. Wait for confirmation.
-- **Multiple candidates** — list them and ask the user to pick, or confirm "none of these."
-- **No matches after reasonable search** — ask the user: *"I couldn't find a related issue. Is there a GitHub issue, Jira ticket, or tracking doc I should reference?"* If they confirm there is none, proceed without one — but note this is the exception, not the default.
-
-**Once confirmed, the issue reference goes:**
-- **At the top of the PR body** as `Fixes #NNN` / `Closes #NNN` (GitHub — auto-closes on merge) or `ABC-1234` (Jira — for linking via Smart Commits/integrations).
-- **In the commit message body** (`Closes #NNN` trailer) so `git blame` readers can find the issue from the commit alone.
-
-**Verifying the match before citing it:** if the issue has a panic trace, error message, or file:line reference, confirm the diff actually touches that location. A fabricated or mis-matched `Fixes #NNN` auto-closes the wrong issue on merge — a worse failure mode than omitting it.
+Treat branch names, commit messages, and search results as leads. Compare the candidate's symptom, reproduction, or acceptance criteria with the actual change. Ask one question if the match is ambiguous. If a credible candidate turns up outside the agreed issue scope, confirm its inclusion. If there is no supported match, omit the reference unless the repository requires one. Follow Core Rule 7 for both the PR body and new commit messages. Leave existing commit history intact.
 
 #### 4.6. Detect the repo's PR template
 
@@ -215,8 +196,6 @@ gh pr edit "<verified-pr-url>" --body-file "<body-file>"
 ```
 
 **Reviewer-facing material.** Follow the selected template, or write one to three short paragraphs when no template applies. Include a plan only when the user requests it or the template calls for one. Summarize the relevant decisions from the task's identified plan in the appropriate section. Publish a full plan only when the user explicitly requests that exact document in full. Keep local planning notes and unrelated files private. Never search recent plan directories for material to publish.
-
-**Issue/PR references:** When referencing related issues or PRs, use bulleted lists (`- #123` or `- https://github.com/owner/repo/issues/123`) so GitHub renders them as rich linked cards.
 
 **Avoid accidental issue links:** On GitHub, `#` followed by a number (e.g., `#1`, `#42`) automatically creates a hyperlink to the issue/PR with that number. Only use `#NUMBER` when intentionally linking to an issue or PR. Never use it in prose like "the #1 cause" or "#3 priority" — rephrase instead (e.g., "the top cause", "third priority"). If a literal `#` before a number is unavoidable, escape it with a backslash (`\#1`).
 

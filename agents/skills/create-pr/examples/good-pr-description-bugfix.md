@@ -4,7 +4,7 @@ Canonical example of the "failure modes" template from SKILL.md Core Rule 2. Tak
 
 ## Why this works
 
-- **Issue references are the first two lines.** `Fixes #NNNN` auto-closes on merge and shows up as a card in GitHub's UI. No ceremony around them.
+- The historical body below used closing keywords. Use those forms only when closure on merge is requested. For an ordinary link, use the canonical issue URL.
 - **One-sentence lead describes the class of bug**, not the mechanism: *"panicked on two failure modes when reading the `--exclude-from` file"*. A reviewer now has the category before they see the specifics.
 - **Numbered failure modes.** Each is reproducible in one shell line, each shows the actual panic output the user experienced, and each names which issue it closes. A reviewer can copy the command and verify before/after without reading any code.
 - **Comparison to the spec.** *"GNU `du` prints a clean error and exits non-zero."* tells the reviewer what "fixed" means — the acceptance criterion is embedded in the description.

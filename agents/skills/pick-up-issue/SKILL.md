@@ -103,7 +103,7 @@ When these rules require an agent co-author trailer, add the specified trailer o
 Preserve existing trailers. Put one blank line before the trailer block.
 Leave human commits and existing history unchanged. Verify the final commit message before pushing.
 
-Give [create-pr](../create-pr/SKILL.md) the verified base and head repository/branch pairs, the existing PR URL when available, and the confirmed issue and intent. Follow the repository's PR template.
+Give [create-pr](../create-pr/SKILL.md) the confirmed intent and canonical issue URL, verified head and base repository/branch pairs, and existing PR URL if known. Include validation results and blockers, the requested or authorized draft state, and anti-surrender's outcome (or trivial exemption) with the revision and any working-tree changes it covered. Follow the repository's PR template.
 Explain the issue's intent and material review decisions. Include an accurate check summary.
 Use the selected issue as the confirmed reference; avoid asking the user to confirm it again.
 For Jira, include exactly one Jira link in the description: this issue's link.
@@ -111,7 +111,7 @@ For a subtask, use the subtask link. Omit parent, epic, and other Jira links and
 For GitHub, include the selected issue's canonical URL once in the description.
 Use a plain reference such as `Refs: <issue URL>` by default.
 Use closing keywords or a link that closes the issue on merge only when that behavior is requested.
-Apply this rule to commit messages too. It overrides the generic closing-keyword defaults in `create-pr`.
+Apply the same linking rule to new commit messages.
 
 Review the final diff, push the issue branch, and create or update its PR with an explicit base branch.
 If required validation is blocked, apply the same check outcomes before creating an authorized draft PR.
