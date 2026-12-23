@@ -77,25 +77,21 @@ Before creating this PR, I need to understand the intent behind this change.
 What problem does this solve, and why is this change needed?
 ```
 
-#### 3. Commit and push if needed
+#### 3. Identify the PR and its destination
 
-If changes aren't committed and pushed, do that first.
+Use the base and head repository/branch pairs supplied by the calling workflow. The base receives the change and the head contains it. For standalone requests, identify the head from the working branch and its push destination. For a new PR, use the base requested by the user or configured for this branch, falling back to the target repository's default. A feature branch tracking its own remote copy tells you where its commits are published.
 
-#### 4. Determine the base branch
+Read an existing PR by its URL when known. Otherwise, list open PRs in the target repository for the head branch and match the head repository as well. Inspect the live base before editing. Preserve the existing destination unless the user requests retargeting. Resolve conflicting destinations or ambiguous matches before writing. A failed lookup leaves the PR's existence unknown.
 
-The base branch is the branch this PR should merge INTO.
+#### 4. Prepare the issue branch
 
-1. Get the repo's default branch: `gh repo view --json defaultBranchRef -q '.defaultBranchRef.name'`
-2. Check the current branch's upstream: `git rev-parse --abbrev-ref @{upstream} 2>/dev/null`
-3. If the upstream tracking branch differs from the default branch (e.g., tracks `full` instead of `main`), use the upstream's remote branch as the base.
-4. If uncertain, ask the user which branch to target.
-5. Always pass `--base <branch>` to `gh pr create`.
+Commit authorized changes on the verified head. Compare against the fetched base in the next step before publishing the branch. Keep the two repository/branch pairs distinct.
 
 #### 4.5. Validate diff matches intent
 
 Before writing the PR description, review the actual diff to ensure it matches the user's intent:
 
-1. Run `git diff <base-branch>...HEAD --stat` to see all files changed
+1. Run `git diff <fetched-base-ref>...HEAD --stat` to see all files changed
 2. Compare the changed files against what the user discussed in this session
 3. If there are **unexpected files** — files changed that weren't part of the conversation — STOP and warn the user:
 
@@ -204,26 +200,18 @@ ls .github/PULL_REQUEST_TEMPLATE/*.md 2>/dev/null
 
 Use `gh` CLI for all PR operations:
 
-**Check if PR exists:** `gh pr view --json number 2>/dev/null`
-
-If PR already exists for branch, update its description. Otherwise create new PR.
+Push authorized commits to the verified head if needed. Recheck the PR identified in step 3. Reuse an existing PR whose head and base match. After a create timeout, look it up again by both repositories and branches before retrying. Update its description only when needed.
 
 **Create new PR:**
 
 ```bash
-gh pr create --base "<base-branch>" --title "<title>" --body "$(cat <<'EOF'
-<description body here>
-EOF
-)"
+gh pr create --repo "<base-repository>" --base "<base-branch>" --head "<head-selector>" --title "<title>" --body-file "<body-file>"
 ```
 
 **Update existing PR:**
 
 ```bash
-gh pr edit --body "$(cat <<'EOF'
-<description body here>
-EOF
-)"
+gh pr edit "<verified-pr-url>" --body-file "<body-file>"
 ```
 
 **Description format:**

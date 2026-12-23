@@ -38,6 +38,8 @@ Use the issue and user context to establish intent before writing a PR descripti
 Check for an existing branch, worktree, or PR for this issue. Resume suitable work instead of creating duplicates.
 If the issue is closed or its PR is merged, confirm that further work is needed before changing state.
 
+Resolve the PR destination once. For an existing PR, read its URL, base repository and branch, and head repository and branch. For new work, use the requested base or the implementation repository's default, and choose a separate issue branch. Carry both repository/branch pairs through implementation, diff review, and PR creation, including when the head is on a fork. If a requested destination conflicts with an existing PR, resolve the conflict before changing its target.
+
 ### Check understanding before code changes
 
 Load the installed `anti-surrender` skill, normally at `../anti-surrender/SKILL.md` relative to this skill.
@@ -79,7 +81,7 @@ Create no Projects, fields, status options, labels, or memberships merely to imi
 
 ## 3. Implement and check
 
-For new work, use the requested base branch or the repository's default branch. Fetch its current remote state first.
+For new work, fetch the verified base from its remote and branch from that revision.
 Reuse a suitable checkout or worktree. Create a new worktree when requested or needed to protect existing changes.
 Keep unrelated user changes outside this PR.
 
@@ -104,7 +106,7 @@ When these rules require an agent co-author trailer, add the specified trailer o
 Preserve existing trailers. Put one blank line before the trailer block.
 Leave human commits and existing history unchanged. Verify the final commit message before pushing.
 
-Use the `create-pr` skill when available. Follow the repository's PR template in all cases.
+Give [create-pr](../create-pr/SKILL.md) the verified base and head repository/branch pairs, the existing PR URL when available, and the confirmed issue and intent. Follow the repository's PR template.
 Explain the issue's intent and material review decisions. Include an accurate check summary.
 Use the selected issue as the confirmed reference; avoid asking the user to confirm it again.
 For Jira, include exactly one Jira link in the description: this issue's link.
