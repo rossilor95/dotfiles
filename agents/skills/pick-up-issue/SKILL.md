@@ -8,7 +8,7 @@ description: "Pick up a Jira or GitHub issue: read it, check human understanding
 Complete this sequence for the issue the user selects:
 read it, check understanding, assign it, start work, implement, open a PR, and comment with its URL.
 Then update the tracker for review. Use In Review for Jira and an existing review status for GitHub Projects.
-Use `anti-surrender` for nontrivial work before code changes and before creating any PR, including a draft.
+Delegate task understanding checks to `anti-surrender`.
 
 ## Scope and access
 
@@ -42,15 +42,8 @@ Resolve the PR destination once. For an existing PR, read its URL, base reposito
 
 ### Check understanding before code changes
 
-Load the installed `anti-surrender` skill, normally at `../anti-surrender/SKILL.md` relative to this skill.
-Use that skill to classify the change after reading the issue and relevant code.
-For nontrivial work, wait for anti-surrender to record the first check as `complete` or explicitly `skipped` before editing code, tests, or behavior-related configuration.
-Base questions on this issue's acceptance checks, important constraints, and affected code.
-Use open questions about product context, existing architecture, and technical choices, as applicable to this issue.
-Wait for actual human answers. Record an honest gap, explain the context, and ask a fresh question when needed.
-For trivial work, record the reason and skip the questions. An ordinary dependency bump can qualify.
-Reclassify when a bump introduces breaking changes, migrations, or material runtime or security effects.
-On resumed work, reuse valid answers and check that the scope still matches.
+Give [anti-surrender](../anti-surrender/SKILL.md) the acceptance criteria, constraints, relevant code, prior check state, and any urgency. It owns classification, questions, learning handoffs, and the decision about which actions can proceed. Follow its trivial-change exemption or incident deferral when applicable. During a live incident, a deferred check can permit the fix while the check remains outstanding.
+While a check is active, leave the next question to its owner. Keep one question per turn across the skills. On resume, pass changed requirements or code to anti-surrender so it can reuse valid answers.
 If `anti-surrender` is unavailable, report the missing skill and pause nontrivial code changes and PR creation.
 
 ## 2. Start the issue
@@ -93,13 +86,11 @@ If implementation cannot continue, report the blocker and completed work. Do not
 
 ## 4. Commit and open the PR
 
-For nontrivial work, use `anti-surrender`'s final understanding check against the finished change before creating any PR.
-Ask about actual behavior, important choices, affected dependencies, and a new failure case.
-Include product reasoning and architecture when relevant. Use `anti-surrender` to record learning gaps and the next practice step.
+For nontrivial work, give anti-surrender the finished diff, verification results, and prior answers. Follow its handoff decision before creating any PR.
 Use the recorded outcome for the current diff. `pending` holds PR creation. `complete` or an explicit, recorded `skipped` permits an already authorized PR, including a draft. Report a skip as a skip.
 Local tests, local commits, and PR text preparation may continue within existing authorization.
 Before creating the PR, confirm that the current diff still matches the checked result.
-Repeat affected questions after material changes. Keep the assessment rules in `anti-surrender` rather than duplicating them here.
+Return material changes to anti-surrender for reassessment.
 
 Before every commit, check the attribution rules from the repository, the user, and the agent harness.
 When these rules require an agent co-author trailer, add the specified trailer once to every agent-created commit.
