@@ -192,7 +192,7 @@ ls .github/PULL_REQUEST_TEMPLATE/*.md 2>/dev/null
 
    Do a case-insensitive filename match. If no template matches the branch prefix, fall back to asking the user which template to use. Never guess silently.
 
-3. **No template found** — Skip the `### Why?` / `### How?` scaffold entirely. Write a plain concise description (1-3 short paragraphs) covering intent and approach. Still include the `<details>` Implementation Plan block if a plan file exists (see "Finding the plan file" below).
+3. **No template found** — Skip the `### Why?` / `### How?` scaffold entirely. Write a plain concise description (1-3 short paragraphs) covering intent and approach.
 
 **Core Rules interaction:** When a template is present, its structure wins over the default anti-patterns in Core Rule 6 — if the template has `## Files Changed` or `## Test Plan`, fill them. Core Rules 1-5 (no fabricated intent, no code narration, thoroughness/conciseness) still apply.
 
@@ -214,34 +214,11 @@ gh pr create --repo "<base-repository>" --base "<base-branch>" --head "<head-sel
 gh pr edit "<verified-pr-url>" --body-file "<body-file>"
 ```
 
-**Description format:**
-
-Structure depends on what step 4.6 found:
-
-- **Template found** → use the template's sections verbatim, in the order it defines. Fill each section from intent + validated diff. Append the `<details>` Implementation Plan block at the end if a plan file exists.
-- **No template** → write a plain concise description (1-3 short paragraphs) covering intent and approach. No `# What / # Why / # How` scaffold. Append the `<details>` Implementation Plan block at the end if a plan file exists.
-
-The Implementation Plan block (append to either format when a plan file exists):
-
-```
-<details>
-<summary>Implementation Plan</summary>
-
-[PLAN_CONTENT — see "Finding the plan file" below.]
-
-</details>
-```
+**Reviewer-facing material.** Follow the selected template, or write one to three short paragraphs when no template applies. Include a plan only when the user requests it or the template calls for one. Summarize the relevant decisions from the task's identified plan in the appropriate section. Publish a full plan only when the user explicitly requests that exact document in full. Keep local planning notes and unrelated files private. Never search recent plan directories for material to publish.
 
 **Issue/PR references:** When referencing related issues or PRs, use bulleted lists (`- #123` or `- https://github.com/owner/repo/issues/123`) so GitHub renders them as rich linked cards.
 
 **Avoid accidental issue links:** On GitHub, `#` followed by a number (e.g., `#1`, `#42`) automatically creates a hyperlink to the issue/PR with that number. Only use `#NUMBER` when intentionally linking to an issue or PR. Never use it in prose like "the #1 cause" or "#3 priority" — rephrase instead (e.g., "the top cause", "third priority"). If a literal `#` before a number is unavoidable, escape it with a backslash (`\#1`).
-
-**Finding the plan file:**
-
-1. **Check conversation history first.** Look in this conversation for a plan file path from the harness (for example, Claude Code injects `~/.claude/plans/<name>.md` after plan mode). Read that file.
-2. **If not in history**, and the harness keeps plan files in a known folder (for example `~/.claude/plans/`), list its 5 most recently modified `.md` files. Read the first few lines of each to identify which one matches the current task. If no plan clearly matches, omit the plan section.
-3. Paste the plan file's full markdown contents into the `<details>` block. Do NOT include the file path — plan files are gitignored and won't exist in the PR.
-4. If no plan file is found by either method, omit the entire `<details>` block.
 
 **Optional sections** (untemplated repos only — if template is present, follow it instead):
 
